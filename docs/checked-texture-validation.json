@@ -1,0 +1,132 @@
+{
+  "Candidate": "Checked texture retention, locally adapted on the reviewed mouse/keyboard build",
+  "BaselinePublishedCommit": "0a3cc8ed2029df54e6e5fa31ab273112122832a2",
+  "ConceptSourceHead": "48ff43c458d0659698fcb62d51f1d5a7d7727bdc",
+  "OriginalPatchMergedVerbatim": false,
+  "ReviewedBeforeApplication": true,
+  "ExternalDiscussionTreatedAsUntrusted": true,
+  "TestsPassed": 148,
+  "TestsFailed": 0,
+  "TestsIgnored": 1,
+  "IgnoredReason": "Physical PlayStation pad test requires connected hardware",
+  "Suites": [
+    {
+      "Suite": "Descriptor-and-retention",
+      "Passed": 54,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Display-image",
+      "Passed": 2,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Input-and-mouse",
+      "Passed": 28,
+      "Failed": 0,
+      "Ignored": 1
+    },
+    {
+      "Suite": "Launcher-and-warm",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Menu-and-bindings",
+      "Passed": 7,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Mesh-dispatch",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Pipeline-queue",
+      "Passed": 10,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Same-list-depth",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-lane-GPU",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-optimizer",
+      "Passed": 12,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Stencil",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Upload-retry",
+      "Passed": 3,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Window-and-focus",
+      "Passed": 11,
+      "Failed": 0,
+      "Ignored": 0
+    }
+  ],
+  "ChangedRuntimeInputs": [
+    {
+      "Path": "apps/victory/src/play.rs",
+      "WorkingFileSHA256": "0c27a0eefc7d6a4c047c2d273eaa0d43ecfa78fc6cefc398fca88789388f9434",
+      "CanonicalGitBlob": "2150242049ff8f51a27a4dd0687da1b1ad765de3",
+      "Bytes": 46645
+    },
+    {
+      "Path": "crates/victory-gpu/src/descriptor/host.rs",
+      "WorkingFileSHA256": "a0dfa9538b944b167c95f9969e40d70be93dddc9beaec51baac57367918a64a3",
+      "CanonicalGitBlob": "712754bdb0b767b7e85d2bcd45c4effb67db22af",
+      "Bytes": 318928
+    },
+    {
+      "Path": "crates/victory-gpu/src/descriptor/retention.rs",
+      "WorkingFileSHA256": "a332919a6d48dfcabd05fef389af7c558c8dae142752db0c5f41d22a36a042f0",
+      "CanonicalGitBlob": "62da4d9396517dd4628b5e81490960ff49c0b6ae",
+      "Bytes": 4117
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/menu.rs",
+      "WorkingFileSHA256": "56f66a401c27eda9e038b74f4b1824573027872c929d42cf7568401f19e6181d",
+      "CanonicalGitBlob": "1a4931091ad268397b4e8ee004a39d99b4d02e0f",
+      "Bytes": 53477
+    }
+  ],
+  "DependencyOrToolchainChanges": false,
+  "OfflineLockedBuild": true,
+  "AssetPolicy": "Passed; final documentation also checked before source publication",
+  "ExeSHA256": "66ae7f419f24a91f13dd7d98700d0a160fc7580f73cdc1a2d954850fb5b34046",
+  "ExeBytes": 11321344,
+  "GameExecuted": false,
+  "GameplayValidated": false,
+  "PerformanceValidated": false,
+  "AntivirusClearance": false,
+  "AntivirusStatus": "Candidate Defender scan failed with 0x80004005. No VirusTotal result for this candidate; the previous mouse/keyboard executable upload still awaits manual CAPTCHA.",
+  "HUDReplacementIncluded": false,
+  "Rollback": "VICTORY_KEEP_SHOWN=1 or the separate previous mouse/keyboard executable",
+  "Toolchain": "Rust 1.98.1, MSVC x64, release, target-cpu=native",
+  "CompletedUtc": "2026-11-28T17:09:43.5992308Z"
+}

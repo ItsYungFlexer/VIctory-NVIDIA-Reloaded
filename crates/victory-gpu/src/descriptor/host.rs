@@ -2877,10 +2877,7 @@ impl HostHeap {
             // (As `mirror`.)
             let stale = self.note_buffer(index, Some(&view), true);
             let old = view_at(shown as u32, (shown >> 32) as u32);
-            let kept = old.is_some_and(|old| match kin(&old, &view) {
-                Kin::Same => true,
-                kin => kin.kept(keep_shown()),
-            });
+            let kept = old.is_some_and(|old| retained_while_loading(&old, &view));
             if shown == 0 || !kept {
                 #[cfg(feature = "diagnostics")]
                 note_before(index, shown, "neutral");
@@ -4067,7 +4064,7 @@ impl HostHeap {
                 // ([`keep_shown`]): black, then grey for a frame or two is
                 // what popped.
                 if is_texture_view(&old) {
-                    let kept = kin.kept(keep_shown());
+                    let kept = retained_while_loading(&old, &view);
                     rewritten(kin, kept);
                     if kept {
                         drop(held);
@@ -4095,10 +4092,7 @@ impl HostHeap {
                     return Some(view);
                 }
                 let old = view_at(shown as u32, (shown >> 32) as u32);
-                let kept = old.is_some_and(|old| match kin(&old, &view) {
-                    Kin::Same => true,
-                    kin => kin.kept(keep_shown()),
-                });
+                let kept = old.is_some_and(|old| retained_while_loading(&old, &view));
                 if shown == 0 || !kept {
                     #[cfg(feature = "diagnostics")]
                     note_before(index, shown, "neutral, new texture");
@@ -5285,11 +5279,35 @@ fn kin(old: &View, new: &View) -> Kin {
     }
 }
 
-/// Whether a slot that is written with a view of another texture goes on
-/// showing the one it shows until the new one is made and its upload has run
-/// (`VICTORY_KEEP_SHOWN`): 0: never, it reads as zeros, then as the neutral
-/// texture; 1: one of the same kind in another place or size; 2: any of the
-/// same dimension.
+#[path = "retention.rs"]
+mod retention;
+
+/// Locally adapted from PR #280 (48ff43c4). Unlike that proposal, an
+/// unreadable old address keeps the fallback, and comparisons sample the
+/// middle too, use fixed stack storage, and reject wrapping ranges.
+fn retained_while_loading(old: &View, new: &View) -> bool {
+    let kind = kin(old, new);
+    let legacy = kind.kept(keep_shown());
+    static CHECKED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let checked = *CHECKED.get_or_init(|| std::env::var("VICTORY_KEEP_SHOWN").is_ok_and(|v| v.trim() == "checked"));
+    if !legacy || kind != Kin::Moved || !checked { return legacy; }
+    let result = match (old, new) {
+        (View::Placed(false, resource, from), View::Placed(false, _, to)) => {
+            let address = |d: &[u32]| u64::from(d[10]) | u64::from(d[11]) << 32;
+            match crate::resource::placed_bytes(resource) {
+                Some(bytes) => retention::compare(address(from), address(to), bytes, |at, out| crate::host::read_into(at as *const u8, out)),
+                None => retention::Comparison::Inconclusive,
+            }
+        }
+        _ => retention::Comparison::Inconclusive,
+    };
+    retention::retain(legacy, result)
+}
+
+/// Whether a slot written with another texture keeps showing the old one
+/// until the new upload runs (`VICTORY_KEEP_SHOWN`): 0 disables retention,
+/// 1 keeps the same kind or another mip size, 2 keeps the same dimension.
+/// `checked` uses policy 1, checking moved textures in `retained_while_loading`.
 fn keep_shown() -> u8 {
     #[cfg(feature = "diagnostics")]
     if let Some(on) = crate::ab::pick("VICTORY_KEEP_SHOWN") {

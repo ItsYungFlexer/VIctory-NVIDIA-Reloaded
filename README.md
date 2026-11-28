@@ -6,6 +6,7 @@ This repository contains translator source, documentation, and format constants 
 
 ## Changes in this snapshot
 
+- Experimental checked texture retention: reject a reused slot's old texture when sampled data differs, while preserving normal fallback on unreadable memory. See [audit, limits, and rollback](docs/checked-texture-retention.md). Gameplay benefit and performance are not established.
 - Adds the mouse/keyboard features from upstream v2026.11.28.02 and .03: mouse camera, WASD, F1 input release, live key/mouse remapping, and sensitivity controls. See [update and security review](docs/mouse-keyboard-update.md).
 - Cancels key capture on focus loss, preserves custom profiles, and avoids competing legacy mouse capture.
 - Retains the earlier native 1440p UI correction (#541).
