@@ -1,0 +1,99 @@
+{
+  "Release": "v2026.11.28.03",
+  "UpstreamCommit": "f4608f0c5d139e0da4f9a47ecfd4be833d264a39",
+  "Integration": "Selective mouse/keyboard update on reviewed CHECK baseline",
+  "TestsPassed": 94,
+  "TestsFailed": 0,
+  "TestsIgnored": 1,
+  "IgnoredReason": "Physical PlayStation controller test requires a connected pad",
+  "Suites": [
+    {
+      "Suite": "Display-image",
+      "Passed": 2,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Input-and-mouse",
+      "Passed": 28,
+      "Failed": 0,
+      "Ignored": 1
+    },
+    {
+      "Suite": "Launcher-and-warm",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Menu-and-bindings",
+      "Passed": 7,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Mesh-dispatch",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Pipeline-queue",
+      "Passed": 10,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Same-list-depth",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-lane-GPU",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-optimizer",
+      "Passed": 12,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Stencil",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Upload-retry",
+      "Passed": 3,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Window-and-focus",
+      "Passed": 11,
+      "Failed": 0,
+      "Ignored": 0
+    }
+  ],
+  "GPUReadbackConfirmed": [
+    "64 threads Wave32",
+    "128 threads Wave32"
+  ],
+  "AssetPolicy": "294 files passed including final audit and source identity records",
+  "ExeSHA256": "f36453301d9ae2fdffafb93f91fabeaca1a41a7b224b185b6f2d99090355a267",
+  "ExeBytes": 11319296,
+  "GameExecuted": false,
+  "GameplayValidated": false,
+  "AntivirusScanStatus": "Defender scan failed with HRESULT 0x80004005; no antivirus clearance",
+  "DependencyManifestsChanged": false,
+  "CachedArchivesChecked": 83,
+  "CachedSourceFilesChecked": 3963,
+  "DependencyMismatches": 0,
+  "Toolchain": "Rust 1.98.1, MSVC x64, release, target-cpu=native",
+  "CompletedUtc": "2026-11-28T15:59:54.1958005Z"
+}

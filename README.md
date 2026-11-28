@@ -6,6 +6,8 @@ This repository contains translator source, documentation, and format constants 
 
 ## Changes in this snapshot
 
+- Adds the mouse/keyboard features from upstream v2026.11.28.02 and .03: mouse camera, WASD, F1 input release, live key/mouse remapping, and sensitivity controls. See [update and security review](docs/mouse-keyboard-update.md).
+- Cancels key capture on focus loss, preserves custom profiles, and avoids competing legacy mouse capture.
 - Retains the earlier native 1440p UI correction (#541).
 - Normalizes valid mesh dispatch dimensions and rejects oversized dispatches (#996).
 - Publishes updated depth planes before later draws in the same command list (#1018).
@@ -16,6 +18,8 @@ This repository contains translator source, documentation, and format constants 
 - Makes `warm` use the same saved shader settings as `play`, including explicit OFF values; explicit environment overrides still win (local adaptation informed by #1001).
 
 See [review notes and exact source pins](docs/reviewed-fixes.md). The existing CHECK optimizations and DLSS/Frame Generation support are retained. No new frame-rate cap is imposed by these changes. Performance and visual improvements have not been established by gameplay benchmarks.
+
+The new input changes are a selective port of upstream release `v2026.11.28.03` (`f4608f0c5d139e0da4f9a47ecfd4be833d264a39`) onto this reviewed baseline. They do not replace the CHECK renderer with upstream's renderer.
 
 ## Build on Windows
 
@@ -35,6 +39,8 @@ Optional NVIDIA SDK setup is documented in [docs/dlss.md](docs/dlss.md) and the 
 
 ## Play and warm used shaders
 
+For mouse and keyboard, open **F1 → MOUSE AND KEYBOARD → ON**, then **SAVE AND RESTART NOW**. F1 releases the cursor; **KEY BINDINGS (MOUSE AND KEYBOARD)** at the bottom edits mappings and sensitivity immediately. Defaults are written once to `%LOCALAPPDATA%\victory\bindings.ini`; existing custom mappings are preserved. Mouse/keyboard emulates a controller and bypasses physical pads while enabled.
+
 Run the executable with your own external game path:
 
 ```powershell
@@ -52,22 +58,24 @@ F1 settings are saved under `%LOCALAPPDATA%\victory\victory-settings.txt`. The w
 
 ## Validation and limits
 
-The reviewed local candidate built successfully and passed **47 targeted tests, with zero failures or ignored tests**. These included actual Wave32 GPU readbacks with 64 and 128 threads, mesh/WARP, depth/stencil, upload retry, queue, optimizer, launcher, and display-image checks. The display-image checks read and patched image copies in memory; they did not execute the game. See [validation-summary.json](docs/validation-summary.json).
+The updated local candidate built successfully and passed **94 targeted tests, zero failures, and one ignored physical-controller test**. These covered input/mouse behavior, rebinding, focus-loss cancellation, preservation of custom profiles, menu layout, and the baseline renderer/compiler regressions. Actual Wave32 GPU readbacks passed with 64 and 128 threads. The display-image checks read and patched image copies in memory; they did not execute the game. See [current validation](docs/mouse-keyboard-validation.json). The earlier [47-test result](docs/validation-summary.json) remains a historical baseline record.
 
 Gameplay, FPS, crash-free operation, and visual correctness remain unverified for this snapshot. Review found no new malicious behavior in the selected changes; source review and matching hashes do not prove the whole dependency stack or executable harmless. The attempted Defender scan did not complete (HRESULT `0x80004005`), so there is no antivirus clearance.
 
 The inherited Windows CI workflow is manual in this publication. Full tests include GPU requirements that hosted runners may not satisfy. No successful GitHub CI run is claimed.
 
-The recorded local binary is unsigned, 11,288,576 bytes, SHA-256:
+The updated local binary is unsigned, 11,319,296 bytes, SHA-256:
 
 ```text
-413124d67ee5756591a65d9f89e7c1de4499c291c949952d3e33cab1199b9a43
+f36453301d9ae2fdffafb93f91fabeaca1a41a7b224b185b6f2d99090355a267
 ```
 
-It is not included in the Git repository. [The source manifest](docs/reviewed-source-manifest.json) records the 286-file build input before publication-only README and workflow edits. All runtime source and dependency manifests remain identical to that input.
+It is not included in the Git repository. [The original source manifest](docs/reviewed-source-manifest.json) records the earlier 286-file build input. Input/menu/launcher code now differs as described in the update review; dependency manifests and the pinned toolchain remain unchanged. A fresh build with different compiler flags need not produce the same executable hash.
 
 ## Credits and license
 
 The snapshot is an import of existing work with selected adaptations, not a claim of authorship over the underlying project. Credit to [CHECK6960](https://github.com/CHECK6960/Victory-Nvidia-optimized), [fxceless](https://github.com/fxceless/victory-fork), [trustno1-coder](https://github.com/trustno1-coder/VIctory-NVIDIA), [readmet3xt-lab](https://github.com/readmet3xt-lab/foxhound), [Marvisak](https://github.com/Marvisak/VIctory), their contributors, and the authors of the pinned pull requests linked in the review notes. Original source attribution and license notices are retained.
 
 GPL-3.0-or-later; see [LICENSE](LICENSE). Third-party terms and binary/asset restrictions remain applicable.
+
+Mouse/keyboard support is from [ItsMK1/VIctory-MnK-patches](https://github.com/ItsMK1/VIctory-MnK-patches), integrated through the pinned upstream commits with local adaptations described in the update review.

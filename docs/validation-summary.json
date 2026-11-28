@@ -1,0 +1,71 @@
+{
+  "TestsPassed": 47,
+  "TestsFailed": 0,
+  "TestsIgnored": 0,
+  "Suites": [
+    {
+      "Suite": "Display-image-tests",
+      "Passed": 2,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Launcher-and-warm-tests",
+      "Passed": 8,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Mesh-dispatch-tests",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Pipeline-queue-tests",
+      "Passed": 10,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Same-list-depth-test",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-lane-GPU-test",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-optimizer-tests",
+      "Passed": 12,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Stencil-regression-test",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Upload-retry-tests",
+      "Passed": 3,
+      "Failed": 0,
+      "Ignored": 0
+    }
+  ],
+  "GPUReadbackConfirmed": [
+    "64 threads Wave32",
+    "128 threads Wave32"
+  ],
+  "PEMachine": "AMD64",
+  "ExeBytes": 11288576,
+  "ExeSHA256": "413124D67EE5756591A65D9F89E7C1DE4499C291C949952D3E33CAB1199B9A43",
+  "GameExecuted": false,
+  "GameplayValidated": false,
+  "AntivirusScanStatus": "Defender scan did not complete: exit 2, HRESULT 0x80004005. No antivirus clearance."
+}

@@ -1,0 +1,1471 @@
+{
+  "UpstreamCommit": "f4608f0c5d139e0da4f9a47ecfd4be833d264a39",
+  "Scope": "Canonical Git snapshot with LF text endings, excluding this identity file",
+  "Files": [
+    {
+      "Path": ".cargo/config.toml",
+      "SHA256": "716b49c90c25aeeebc4b0359b111a62927d166a1d7f02c4fe83b89d55fb74887",
+      "Bytes": 49
+    },
+    {
+      "Path": ".gitattributes",
+      "SHA256": "392d0056e0d65bd59cdf8808e8985e6dd515d2189eb47134100ef97da2567dd9",
+      "Bytes": 127
+    },
+    {
+      "Path": ".githooks/pre-commit",
+      "SHA256": "78d3cca48a7a5aa326a19af11c2533b83959ec095914aec501b303e496861205",
+      "Bytes": 128
+    },
+    {
+      "Path": ".github/workflows/ci.yml",
+      "SHA256": "b9fdde7ca70cca48795815cf34198669d97b8f562ff2ced9d78a3f315499fea8",
+      "Bytes": 792
+    },
+    {
+      "Path": ".gitignore",
+      "SHA256": "1dfcd1c2c7622b5eaf00a51322b57ac47f042844ff6f83573760442f7a45e401",
+      "Bytes": 1504
+    },
+    {
+      "Path": ".victory-root",
+      "SHA256": "00ffb8eac43b1113ebbaec77541d731ec55b46a5f296bfb5962075029741421e",
+      "Bytes": 257
+    },
+    {
+      "Path": "apps/victory/build.rs",
+      "SHA256": "6b5bdea823dbca49cc7081c54f251a8f43cc58b7e7e7398845c2dc5568901069",
+      "Bytes": 965
+    },
+    {
+      "Path": "apps/victory/Cargo.toml",
+      "SHA256": "ea0dcefb2b5ac33deb23e77f01ad44280d7bc97c0786e7cd0df8c57406e7fb44",
+      "Bytes": 936
+    },
+    {
+      "Path": "apps/victory/src/census.rs",
+      "SHA256": "e99e51cd48b93f865d8ff900d6eed6f6913b25c3eb8cb2cd4a094321b8149899",
+      "Bytes": 10562
+    },
+    {
+      "Path": "apps/victory/src/inspect.rs",
+      "SHA256": "e122b68c0f7f7de9cea5893b916ef4b0dc928b5daea21b1d01b044c7b900d047",
+      "Bytes": 4669
+    },
+    {
+      "Path": "apps/victory/src/main.rs",
+      "SHA256": "aba6478aed8e3481aeed5fb5032fc46afdbc85a4d98272985a7afa5fe30aedfc",
+      "Bytes": 24220
+    },
+    {
+      "Path": "apps/victory/src/native_1440p.rs",
+      "SHA256": "12469f0ed936b71062cadc4af7d1ff913c39c00e48f8f9a32b33c5bf493539a0",
+      "Bytes": 16630
+    },
+    {
+      "Path": "apps/victory/src/play.rs",
+      "SHA256": "f3300bc91f6e1d2302e6e99488002d63f6054734fe1b28354684734c8d8e730a",
+      "Bytes": 46606
+    },
+    {
+      "Path": "apps/victory/src/replay.rs",
+      "SHA256": "924faf4fe303d77e92388e3f666cbe5bc86885c3447c0d2f4173437b82b58e4f",
+      "Bytes": 19686
+    },
+    {
+      "Path": "apps/victory/src/run.rs",
+      "SHA256": "ee4f785c99c8d3a733545355a24eefee22f29f772d2616a76ce1885f3371bc96",
+      "Bytes": 32556
+    },
+    {
+      "Path": "apps/victory/src/shader.rs",
+      "SHA256": "e154575049a3126db09b8d75bccf0329c2f495a3a122f39fd6ccf9a72dcb9aa0",
+      "Bytes": 11462
+    },
+    {
+      "Path": "apps/victory/src/translate.rs",
+      "SHA256": "0cc9ccc6e9ff09e2bd87e840282f34b969cc11115c1989a3cade8a7579e294a5",
+      "Bytes": 38991
+    },
+    {
+      "Path": "apps/victory/src/warm.rs",
+      "SHA256": "5e086988abf8afbc6869de7f7ad936746a129a8b69cad88c11204975c5d574bd",
+      "Bytes": 12517
+    },
+    {
+      "Path": "apps/victory/tests/census.rs",
+      "SHA256": "8fa041617cd675a20b6bad4d2e5e95a8570b9d543c954530589a3c2b947318b3",
+      "Bytes": 1130
+    },
+    {
+      "Path": "bindings.ini",
+      "SHA256": "a09cd241955feed795951558cd58f7a65bc13c63ea995585685fe8fcba2da85d",
+      "Bytes": 570
+    },
+    {
+      "Path": "Cargo.lock",
+      "SHA256": "8c88375981c5c09f897b951e301db841c6fe54a4cad553c66c819cf1ed625b65",
+      "Bytes": 22178
+    },
+    {
+      "Path": "Cargo.toml",
+      "SHA256": "b0c40b80765986e0a8e5bcc678e88bd06ad9d74a7096a3576803d8eee743790e",
+      "Bytes": 2730
+    },
+    {
+      "Path": "crates/victory-core/Cargo.toml",
+      "SHA256": "5891ece2eb531d91acabd66042ff792ec2753f918e80f3ca785352b76bea87ef",
+      "Bytes": 551
+    },
+    {
+      "Path": "crates/victory-core/src/config.rs",
+      "SHA256": "5e5cc9e894afe8b6accb1514af48a62d2dad124ee4711461dfa9e57047a2fe4e",
+      "Bytes": 8614
+    },
+    {
+      "Path": "crates/victory-core/src/lib.rs",
+      "SHA256": "37d24803eb0ae982dcb0bcb7b775f995a993488ecba609951a6ba0b878daa372",
+      "Bytes": 428
+    },
+    {
+      "Path": "crates/victory-core/src/logging.rs",
+      "SHA256": "f3d6df4038165b176658d9593f9d5f1574ed285d26365115e7fe486757a09472",
+      "Bytes": 2403
+    },
+    {
+      "Path": "crates/victory-core/src/policy.rs",
+      "SHA256": "bdb13251747165194de8a184d62655d4c0f14207572de65fb8cea603c5d93a88",
+      "Bytes": 5778
+    },
+    {
+      "Path": "crates/victory-formats/Cargo.toml",
+      "SHA256": "776d5b33d8dd70db15c88cdacd29349bebe746f89c86616338c725aad36e1cf3",
+      "Bytes": 288
+    },
+    {
+      "Path": "crates/victory-formats/examples/texture_layout_bench.rs",
+      "SHA256": "424785e450d8ab20f478c8a0e8a9fa61c900a84bd6702e0bdd24d81095d5968c",
+      "Bytes": 2512
+    },
+    {
+      "Path": "crates/victory-formats/src/bcpack-tables.bin",
+      "SHA256": "1f1d4760419202bb5672f0c428ce51e456b5d08fbaec8f371d043fd94e01c36b",
+      "Bytes": 77982
+    },
+    {
+      "Path": "crates/victory-formats/src/bcpack.rs",
+      "SHA256": "f1c465903d786d13013a9dc8e6e4c1a3e533c6c0da0cf50dd746d489b444ed20",
+      "Bytes": 61598
+    },
+    {
+      "Path": "crates/victory-formats/src/lib.rs",
+      "SHA256": "554e8a22f2ccef7959b97643732c4f0120be26541e1fcca392311c4ba1cc2b63",
+      "Bytes": 374
+    },
+    {
+      "Path": "crates/victory-formats/src/texture.rs",
+      "SHA256": "8dc67ff5953f5d75683c21cd7bcdf6af2bb9d5a00ed579d1e1fd88c6c1b58748",
+      "Bytes": 58978
+    },
+    {
+      "Path": "crates/victory-formats/src/xma.rs",
+      "SHA256": "438390fa7686eb3528fba473724f357470a14dfcb5213a0831239868b9a620dc",
+      "Bytes": 69534
+    },
+    {
+      "Path": "crates/victory-formats/src/xma/tables.rs",
+      "SHA256": "ac46f6c89b1ecf954e96e17a1531c8909a70da255c683defdeb98289f016e511",
+      "Bytes": 18596
+    },
+    {
+      "Path": "crates/victory-game/Cargo.toml",
+      "SHA256": "2f43334d588024c721ff8afdfecd84c9c37d819f4fce59fc3d8cf39bd2b5c802",
+      "Bytes": 346
+    },
+    {
+      "Path": "crates/victory-game/src/lib.rs",
+      "SHA256": "7d813c20290a3406fc5c81118b7a66e1fe0d5d1032f7cb66913c0a7d8dd07be9",
+      "Bytes": 878
+    },
+    {
+      "Path": "crates/victory-game/src/sgd5.rs",
+      "SHA256": "c9dcbf4c6aa11b0146ecf35b44e32e69094e2ff8cfe35c23c045e96475c941dd",
+      "Bytes": 8475
+    },
+    {
+      "Path": "crates/victory-gpu/build.rs",
+      "SHA256": "f8d8c784d789ce265f46325971d2f3ea1cc93796e5f748e5e4ee55700b1a14f9",
+      "Bytes": 1762
+    },
+    {
+      "Path": "crates/victory-gpu/Cargo.toml",
+      "SHA256": "529bce39a9544f460dfaa4963401c28addaadb68132403756f9f0f259c2d16fc",
+      "Bytes": 1601
+    },
+    {
+      "Path": "crates/victory-gpu/examples/capture_probe.rs",
+      "SHA256": "e9a1246d0cf954cbb571b6ef38404dbe530b7e77d3e648a1071e795db874f681",
+      "Bytes": 14830
+    },
+    {
+      "Path": "crates/victory-gpu/examples/lut3d_probe.rs",
+      "SHA256": "8156917fb1df60c2e71e983934288cd18d7a24037ae0fc246c599888a949d15a",
+      "Bytes": 32566
+    },
+    {
+      "Path": "crates/victory-gpu/src/ab.rs",
+      "SHA256": "a27aad49d747013b1a2931658b389124e7e1a30993ea62ec774562faab529479",
+      "Bytes": 4773
+    },
+    {
+      "Path": "crates/victory-gpu/src/ahead.rs",
+      "SHA256": "5cf865e24ddb60ebfa6ddad3c81ed4e55874917f6664a3617a8234cc681912d6",
+      "Bytes": 7240
+    },
+    {
+      "Path": "crates/victory-gpu/src/ambient.rs",
+      "SHA256": "ef07f241a0f1b5d9cee7f67c195d78e0993c0e68abdcf8293ae925235d63aee4",
+      "Bytes": 35780
+    },
+    {
+      "Path": "crates/victory-gpu/src/book.rs",
+      "SHA256": "7b62dbcc31673c0e75090a464d979481d5482c699d027976ec2605635223b761",
+      "Bytes": 29290
+    },
+    {
+      "Path": "crates/victory-gpu/src/capture.rs",
+      "SHA256": "b5122ef50078705a6a17e63cacebba3e3d282976b1124269d9d3707a72f89a36",
+      "Bytes": 37381
+    },
+    {
+      "Path": "crates/victory-gpu/src/compose.rs",
+      "SHA256": "19b3ab48571623b21109db71c4201118e98e1910606163ad0e42c11de071112f",
+      "Bytes": 12424
+    },
+    {
+      "Path": "crates/victory-gpu/src/console.rs",
+      "SHA256": "d2d0a008d0e26112b481b90272058cb07f6a83b8f654673aab160d6f77294a0f",
+      "Bytes": 1481
+    },
+    {
+      "Path": "crates/victory-gpu/src/copystat.rs",
+      "SHA256": "e50f6d26cdb39de30e04eb6638d8153f7dd40cd20ed9c1c3f32a9b469e4d18d7",
+      "Bytes": 63804
+    },
+    {
+      "Path": "crates/victory-gpu/src/cores.rs",
+      "SHA256": "844f32da3e19641e0f7f941ff17364107a2a49c7241410a65ac331ad016d12c7",
+      "Bytes": 7900
+    },
+    {
+      "Path": "crates/victory-gpu/src/descriptor.rs",
+      "SHA256": "af5a76b45f30753ef169a37dea2cb6882ba76b81d8e9fb14c8c66d98b049d7b9",
+      "Bytes": 104838
+    },
+    {
+      "Path": "crates/victory-gpu/src/descriptor/host.rs",
+      "SHA256": "f784b8ad2210d0519e531516ac653370c0eb6de2a571291b9fe69990360f6537",
+      "Bytes": 317888
+    },
+    {
+      "Path": "crates/victory-gpu/src/device.rs",
+      "SHA256": "5a7ceef22e135ecca2606c9b25b8d61d6f57f5cbc7efa99b7f6bc91aac475aa4",
+      "Bytes": 22326
+    },
+    {
+      "Path": "crates/victory-gpu/src/draw.rs",
+      "SHA256": "045f50d8da81a5102bbab8fe32463412d86f4f52f76694f8151eccede2909fed",
+      "Bytes": 290468
+    },
+    {
+      "Path": "crates/victory-gpu/src/dxgi.rs",
+      "SHA256": "ab0912c2307f36923893b1ee92e6d8b651411c03112ef68079aa4270f7dd93c7",
+      "Bytes": 13102
+    },
+    {
+      "Path": "crates/victory-gpu/src/external.rs",
+      "SHA256": "902ca1b077121e6fad19e76b91ea7208b9714c8f4344c0b805f14ffa583e14f5",
+      "Bytes": 2332
+    },
+    {
+      "Path": "crates/victory-gpu/src/faultbook.rs",
+      "SHA256": "6fcde60f7bfe7a147294aab4bd653fde7aad431cfb637281ef94b0737cb6e584",
+      "Bytes": 4486
+    },
+    {
+      "Path": "crates/victory-gpu/src/fence.rs",
+      "SHA256": "1b55b7bc30b9b30d14b105c46077e2f54eb469ba62e94c0ed07059de95d0f9d3",
+      "Bytes": 9975
+    },
+    {
+      "Path": "crates/victory-gpu/src/frame.rs",
+      "SHA256": "19dcfa2c9fbed90d91b44e777cf76ebb288ab17bd70c5b117deca76272268b0a",
+      "Bytes": 15069
+    },
+    {
+      "Path": "crates/victory-gpu/src/heap_marks.rs",
+      "SHA256": "370b08eabba96fdfa84d83f6a29e13ceb9d5a03fb05bd55e0f74ff2b962e1a7e",
+      "Bytes": 8008
+    },
+    {
+      "Path": "crates/victory-gpu/src/host.rs",
+      "SHA256": "c91623bbcfbb173042828602d365b9cde4ce8714a4be9401d1d68bad153968ed",
+      "Bytes": 583249
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/aside.rs",
+      "SHA256": "d6fa4614847ba5cb6a5da4f300990114fb628612a27a817fad3183c63d54d2a3",
+      "Bytes": 4233
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/awake.rs",
+      "SHA256": "bc9856e36064cf513af6713b8befd143c9eda1d5d504fe483e4e084f5bc1c4de",
+      "Bytes": 10172
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/card_steps.rs",
+      "SHA256": "77e08b5b34153098c8d10c02f533aef87583543c39fc05bf303cd914bd132782",
+      "Bytes": 68850
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/font.rs",
+      "SHA256": "26a06777ea9dcf0914755e604ea85b0f1cd463575dcff85d53285989faf2dd28",
+      "Bytes": 4988
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/indirects.rs",
+      "SHA256": "8f7c4092793da234ced6f2cbc63e8adaa62d4eec158bf2b254d2720ffaf340e4",
+      "Bytes": 6056
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/menu.rs",
+      "SHA256": "f8ba29831c534bf8f8103b9052ee9e0a1df0f10297913fbeb24b1f5e2c7455d7",
+      "Bytes": 53344
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/panel.rs",
+      "SHA256": "947d8ce39d26b3316edf9f5ad0bb5f83a8bbe409522749cb6d75045fe26aeca4",
+      "Bytes": 20957
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/place.rs",
+      "SHA256": "d0bd495f2d5c5f27e4a5559f8cf083c9cb51042650fca68bd39b97b398e037e7",
+      "Bytes": 14041
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/send.rs",
+      "SHA256": "a392171abce9985c9b659c574824616c389c75cf8b1e261e854ef87d72a6e69c",
+      "Bytes": 14693
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/spans.rs",
+      "SHA256": "e4dc6b1d0b7ebe62a77c1729600dd59ee7fb875586ca88b6cf50806320917789",
+      "Bytes": 8589
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/stamps.rs",
+      "SHA256": "30d6c0ccca2bbeccd2e48498c88c53e7a8b4294b3f3b3a5bbe43a2c4089466c2",
+      "Bytes": 6981
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/torn.rs",
+      "SHA256": "0d4c11ed5408c6653806bf23d094c321c51ae13c8599c02eb65d0a5857d5199b",
+      "Bytes": 13636
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/traffic.rs",
+      "SHA256": "90b229466ee49057faaf6a01f8fc1e7b8945dbc728bd1e32d27d8f123567d734",
+      "Bytes": 3212
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/two_queues.rs",
+      "SHA256": "744727bae6edcb61f941e4d18df3e6f747f36bf71c11f9147f26d9a4dfddc20c",
+      "Bytes": 26176
+    },
+    {
+      "Path": "crates/victory-gpu/src/host/upcheck.rs",
+      "SHA256": "b5bdf1cad00433f6d0801060f6da3baf53f2e50de3aad3b0ae22f4726d3921e9",
+      "Bytes": 57730
+    },
+    {
+      "Path": "crates/victory-gpu/src/indirect.rs",
+      "SHA256": "699e2890c11313ee9c2d009914eae1e8295c7b5141aac5530d41b85373823b55",
+      "Bytes": 188639
+    },
+    {
+      "Path": "crates/victory-gpu/src/indirect/batch.rs",
+      "SHA256": "49819354dcd71fc0b77c029ea0787bf8a6719d438b0b3e58d73a8a757d640780",
+      "Bytes": 11145
+    },
+    {
+      "Path": "crates/victory-gpu/src/indirect/bench.rs",
+      "SHA256": "769750664dee25d6e7eddd34a5337a588f6866d8e01797295a26845a270c6301",
+      "Bytes": 19914
+    },
+    {
+      "Path": "crates/victory-gpu/src/indirect/merge.rs",
+      "SHA256": "6b0a4bebe831ae524454acaabe1417b5c525d38bd5f7e54a2dba429efbb59495",
+      "Bytes": 16227
+    },
+    {
+      "Path": "crates/victory-gpu/src/inplace.rs",
+      "SHA256": "5569fbbddf4ef6778df92831efa9ac52422cd36642a0ec8188188d9dffe91130",
+      "Bytes": 73034
+    },
+    {
+      "Path": "crates/victory-gpu/src/land.rs",
+      "SHA256": "541aabf2d48f919a81309f6411a53dc9d799da2c08738c30a1a2fe16061ae360",
+      "Bytes": 29585
+    },
+    {
+      "Path": "crates/victory-gpu/src/land/tests.rs",
+      "SHA256": "eb6e2620ea885560bb07fcfe8bcbcd42f18bfdb07b39b40f30d0240636979c88",
+      "Bytes": 21686
+    },
+    {
+      "Path": "crates/victory-gpu/src/lib.rs",
+      "SHA256": "6fd9189b05b4d22ac42a40133ae20341c596d7db7df76da6879407fa3aa3fa12",
+      "Bytes": 4254
+    },
+    {
+      "Path": "crates/victory-gpu/src/list.rs",
+      "SHA256": "d595fba3c5f5202cfd0b468e51e8323c87b7d4abc0d69d93092bb1890c3f1b4d",
+      "Bytes": 101807
+    },
+    {
+      "Path": "crates/victory-gpu/src/list/thin.rs",
+      "SHA256": "e62c58ee6c20855d963a435dcbfa8726225137bd31e641120f3837e686035aa1",
+      "Bytes": 46748
+    },
+    {
+      "Path": "crates/victory-gpu/src/memory.rs",
+      "SHA256": "86b83009bf9b429368916c14fd367a7506b96c225776265b2c10f263a698d762",
+      "Bytes": 72759
+    },
+    {
+      "Path": "crates/victory-gpu/src/object.rs",
+      "SHA256": "7de081f18d34ea493214401e3d33eb36dd38002c23b75b382fa92a021755a190",
+      "Bytes": 20379
+    },
+    {
+      "Path": "crates/victory-gpu/src/picked.rs",
+      "SHA256": "bf1ad29dcff84d66faf598cfb4903b029fc1114f5c8c07d27d2acd8a5ba8cbb3",
+      "Bytes": 15691
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline.rs",
+      "SHA256": "713e80a021d5f641669d9b84a72404a1db216f55961a2859d66999bf7a70c88f",
+      "Bytes": 32622
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/host.rs",
+      "SHA256": "7f6fbea865858f13cb7db2208d5d65aab8d32219e2fcabcc9c3867401df0fb07",
+      "Bytes": 64089
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/known.rs",
+      "SHA256": "fa191ba66600b041a11ad506cebee7fe6fb4db0e3f6721121c0dfd8fffb094cc",
+      "Bytes": 18756
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/library.rs",
+      "SHA256": "79ac40570f370764f3e3798fedddc41434dc97f5a50c14788af2a1deeb9265af",
+      "Bytes": 43849
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/make.rs",
+      "SHA256": "e9111009d156a8545ac54b3ca040766e711281d5b0c42c1563c7c3692e8dddb4",
+      "Bytes": 38779
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/samplers.rs",
+      "SHA256": "e5e451fcb920f49dd47f5e1845a261276bee432f589412fd66f567852f7a6354",
+      "Bytes": 11014
+    },
+    {
+      "Path": "crates/victory-gpu/src/pool.rs",
+      "SHA256": "d3138fdd95a77cb6ce842e550877b969691798dc8f81674c8dbb9d4a839e088b",
+      "Bytes": 53219
+    },
+    {
+      "Path": "crates/victory-gpu/src/popwatch.rs",
+      "SHA256": "d17beaa5020b873593276f60914a01ef17ad76d82a2067a5b544e5c71bc3fe38",
+      "Bytes": 17483
+    },
+    {
+      "Path": "crates/victory-gpu/src/port.rs",
+      "SHA256": "de9808dff668b45c5ef20f96f819c920b9f3397a47ea8c5e97f773d04bd26d05",
+      "Bytes": 19028
+    },
+    {
+      "Path": "crates/victory-gpu/src/primitive.rs",
+      "SHA256": "0b7ce909748aa4deb3b1dbac9d531e94254d89f3cc6f5cb05e9812741050ade1",
+      "Bytes": 14277
+    },
+    {
+      "Path": "crates/victory-gpu/src/query.rs",
+      "SHA256": "b4e44a86ce4cd740a831fcacc156092a9d85851f742d192d6d88ddb9f793da02",
+      "Bytes": 4991
+    },
+    {
+      "Path": "crates/victory-gpu/src/queue.rs",
+      "SHA256": "06903e6cee6a470e6ed7698c380f326d7915dc14bc88fb7866301fd5336e46c1",
+      "Bytes": 52771
+    },
+    {
+      "Path": "crates/victory-gpu/src/queue/behind.rs",
+      "SHA256": "3ed193be84391888cb89ed496e699726763824c1e644a24db6a1e51ef19db768",
+      "Bytes": 53168
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/edit.rs",
+      "SHA256": "7f4c980294390f9e9d3f70f8fa8ce1f0adad080965d95adc70b61f75e66cb42b",
+      "Bytes": 30778
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/gpu.rs",
+      "SHA256": "71aa1c39dba228510203d2dca2caf6c8003e200418018ec28eaf8dfdbe459384",
+      "Bytes": 15196
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/hook.rs",
+      "SHA256": "d9265c329da1f1a7d77815c1d68425ba689ca23009785fa26090f5ddf1205569",
+      "Bytes": 11176
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/mod.rs",
+      "SHA256": "16c81dc01271a44dfbd2b924bf682efa5c37c3daa0412e1fa80a4677ca5402c5",
+      "Bytes": 531
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play.rs",
+      "SHA256": "456076f7da00aad33e896fb5588b1297ecf3c191e210e8aa76b2cf12205aa5cf",
+      "Bytes": 144620
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play/diverge.rs",
+      "SHA256": "a36de26f3424709e24d3500d58e445e9a621cfb21a52b1cedfe086a17bd2603d",
+      "Bytes": 54384
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play/look.rs",
+      "SHA256": "6bca5a9e14a56b4a2bddc2c65673706cdceac36de874d3d953ee2b3bc9e3c751",
+      "Bytes": 19443
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play/merge.rs",
+      "SHA256": "f626afc47d165d9e92e660bc1c6b9e37c53005a0514d37b64e2dcc063021c289",
+      "Bytes": 11038
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play/pixel.rs",
+      "SHA256": "16fcfcc236191e470b407d5b0caea17fff06a87a7c1518eac7603510cbdf9ff8",
+      "Bytes": 31630
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/play/upcopies.rs",
+      "SHA256": "9228db01bb212a8c2893e52aa244cf7f1e3a5585ac8716f7804f9f90b8f790f3",
+      "Bytes": 14094
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/pso.rs",
+      "SHA256": "3c2a5ba1091d07f47df48646a58aab1c8c22d2524e26a5ee18b245f0bc054628",
+      "Bytes": 14940
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/record.rs",
+      "SHA256": "2d11bb41f3345b611dabb60378c5f283b4a3b3eda8286d6215c441763269880d",
+      "Bytes": 85848
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/snap.rs",
+      "SHA256": "1a06455344f1a94fbb0124cc6be298f5b97a73e5468956881cecf5e137936e8a",
+      "Bytes": 49078
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/states.rs",
+      "SHA256": "91beed7c8e60e7c308e49df911e04531b5ef400c5730524be6b052525356f77c",
+      "Bytes": 7713
+    },
+    {
+      "Path": "crates/victory-gpu/src/replay/wire.rs",
+      "SHA256": "766e0483918ae2f40e7be86097212a9c7920ebdfc2c1cdb8639b176d1c603731",
+      "Bytes": 28736
+    },
+    {
+      "Path": "crates/victory-gpu/src/residency.rs",
+      "SHA256": "044e1d322006f3073e089aae55900107f64f344ac318e80769b85109431ebdc6",
+      "Bytes": 8006
+    },
+    {
+      "Path": "crates/victory-gpu/src/resource.rs",
+      "SHA256": "965870ea367b67ebe41aa8ed7af41747ddece96cb3091796821b81960e562e1f",
+      "Bytes": 215483
+    },
+    {
+      "Path": "crates/victory-gpu/src/root.rs",
+      "SHA256": "ab761c7c70c697b7a8322a9434ee76876ad696195ee7ed1ca6785ff914f2ae22",
+      "Bytes": 20691
+    },
+    {
+      "Path": "crates/victory-gpu/src/safecopy.rs",
+      "SHA256": "cb54d11be23a05e3e7e4261e53f2ca3df36ef33ab32e320f718478a008963e50",
+      "Bytes": 34324
+    },
+    {
+      "Path": "crates/victory-gpu/src/sampler.rs",
+      "SHA256": "398b83ced77371e39379683310473a53a14afa8741c8a1c5a556fb982e415112",
+      "Bytes": 7688
+    },
+    {
+      "Path": "crates/victory-gpu/src/shader_cache.rs",
+      "SHA256": "faabeabbb3e416adf012e7b5b11130e4b8cd01e2dcf8a4a4608f4c18f746d7e5",
+      "Bytes": 15583
+    },
+    {
+      "Path": "crates/victory-gpu/src/shadow.rs",
+      "SHA256": "6f82d3652a040c143caa5bfb75de4f5859fa804bbe1b36afca8693f9517e0c62",
+      "Bytes": 287936
+    },
+    {
+      "Path": "crates/victory-gpu/src/signature.rs",
+      "SHA256": "304fe984f0649ebbd2db807f31b35d161a919e3bd02f1f4d77470d6b1c4eaf9f",
+      "Bytes": 9464
+    },
+    {
+      "Path": "crates/victory-gpu/src/streamline.rs",
+      "SHA256": "b7f1292f05a064c49aec772e4b0f0b0744b4794fac883727675e1cb2fdf1f7cc",
+      "Bytes": 95960
+    },
+    {
+      "Path": "crates/victory-gpu/src/streamline/abi.rs",
+      "SHA256": "76934b7a58a36b821653e56436b6254cc708a10deb25d6e31bc984b3e0d6818a",
+      "Bytes": 23389
+    },
+    {
+      "Path": "crates/victory-gpu/src/streamline/plan.rs",
+      "SHA256": "169b046a4a77b72ee685c2f62c61f8c5bcf5a5ef250e2f3bb496c19f671992d0",
+      "Bytes": 22534
+    },
+    {
+      "Path": "crates/victory-gpu/src/switch.rs",
+      "SHA256": "4e55c70c57758fcb5687482b77f34303b7772f281993ac7f43c4c1df8f1d5bfe",
+      "Bytes": 3102
+    },
+    {
+      "Path": "crates/victory-gpu/src/tdr.rs",
+      "SHA256": "5b53e067c587e1a63d7935f7fe26bbbab716801f5e655c3a132596c476062335",
+      "Bytes": 4696
+    },
+    {
+      "Path": "crates/victory-gpu/src/texback.rs",
+      "SHA256": "bac5c304d134704834e5434ca76aaf0f66a58cab36c861e61bac1af7242e50b9",
+      "Bytes": 10871
+    },
+    {
+      "Path": "crates/victory-gpu/src/texture.rs",
+      "SHA256": "88702b8743bbe848017ff02f022e69568f9c7a8ee46cd8bfbaa355de47b4e57a",
+      "Bytes": 123908
+    },
+    {
+      "Path": "crates/victory-gpu/src/texture/ahead.rs",
+      "SHA256": "5d38a7bae4b40aa7ba4ec390db6e20e414c57ecc9afaa5b1e1ada92b459bdbe9",
+      "Bytes": 20118
+    },
+    {
+      "Path": "crates/victory-gpu/src/tiles.rs",
+      "SHA256": "52be09e8b6544a51ed4470ece141eb1d62eb4a61edb2f46b51601aa00f2b2c6c",
+      "Bytes": 73119
+    },
+    {
+      "Path": "crates/victory-gpu/src/timeline.rs",
+      "SHA256": "845368ba9b2ca0ca1dd086288681411b0cd7bf18187fa159fac673f897ff4744",
+      "Bytes": 2364
+    },
+    {
+      "Path": "crates/victory-gpu/src/timeline/hooks.rs",
+      "SHA256": "207df7dd1d7bcef4c142b399cd7d355ec4172ab3d1910bbfb17cc368c5212e65",
+      "Bytes": 14544
+    },
+    {
+      "Path": "crates/victory-gpu/src/timeline/record.rs",
+      "SHA256": "be47256a5d3d51ef6b78911d533e4b664ac27c005aedb47c7cca7652e6b7884e",
+      "Bytes": 22670
+    },
+    {
+      "Path": "crates/victory-gpu/src/timeline/report.rs",
+      "SHA256": "c8c927ede2c5f52e7c18f83b387ce00a047511afe02a40a0eb4920f5086e2b6a",
+      "Bytes": 42251
+    },
+    {
+      "Path": "crates/victory-gpu/src/titlewrite.rs",
+      "SHA256": "9406c1742e1c09d7e121b1faa4df08d778add0f95b5c4f4a2e434e2f71767c6d",
+      "Bytes": 15878
+    },
+    {
+      "Path": "crates/victory-gpu/src/titlewrite/decode.rs",
+      "SHA256": "55fe8a58a76e5ca5e84492e9db039e39b815212475e30adba2d414745abadf62",
+      "Bytes": 27545
+    },
+    {
+      "Path": "crates/victory-gpu/src/upload.rs",
+      "SHA256": "afe5f2052a0bf43801003e1d37038f907a0fee712a44bd1545ded17d18aa231f",
+      "Bytes": 14608
+    },
+    {
+      "Path": "crates/victory-gpu/src/watch.rs",
+      "SHA256": "38173dcb0d76aad9993ef79167f2a838cde590cf67e12417dcf1a34a846ac3d4",
+      "Bytes": 235967
+    },
+    {
+      "Path": "crates/victory-gpu/tests/replay_big.rs",
+      "SHA256": "05f29d69a45b4903a3717383cd5d4f66939046126c7487217e25913bf1232300",
+      "Bytes": 14570
+    },
+    {
+      "Path": "crates/victory-gpu/tests/replay.rs",
+      "SHA256": "794cf93311106805ae656e354a62b2737b8c51348251c6b9d14dec86e2f5664e",
+      "Bytes": 68808
+    },
+    {
+      "Path": "crates/victory-hle/Cargo.toml",
+      "SHA256": "66c5ad3dc27bc8e65f7d0492897d7e4fcf438a1813300441a56d86bb3565bda7",
+      "Bytes": 1780
+    },
+    {
+      "Path": "crates/victory-hle/src/host.rs",
+      "SHA256": "eab4baa2126146b5ed70940b3d3a2a05cd1b9df800dca3e583eea154548edb2a",
+      "Bytes": 9917
+    },
+    {
+      "Path": "crates/victory-hle/src/image_watch.rs",
+      "SHA256": "e5b72464ab19d4e40f75e0a5c1f2a0d1b1431f4b6192ecdadd23d0b31d5c32f2",
+      "Bytes": 3820
+    },
+    {
+      "Path": "crates/victory-hle/src/lib.rs",
+      "SHA256": "e379b567237ebd3e88dd758efda982d09a84a7d178dbb60fc7ee1bd1afa87edc",
+      "Bytes": 5078
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/apu.rs",
+      "SHA256": "da2cfcd7620c1d7fafa1bf4453c6a133d11024ef68d378ecd8d89a46b1b84dcc",
+      "Bytes": 23607
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/audio.rs",
+      "SHA256": "921d05700e6cd6362591f66cfba1a5a92c0d675efede915344fccd38434798ac",
+      "Bytes": 52503
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/audio/capture.rs",
+      "SHA256": "b434a751981d18ff89c42275f0f5b7ec76255862a8ad3874c84aac50aa8dad14",
+      "Bytes": 9301
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/bink.rs",
+      "SHA256": "e898ab7264f33500a6952a3d2999fae0cb5bbe3a94da28b21fb000ff22ed62e3",
+      "Bytes": 13074
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/d3d12x.rs",
+      "SHA256": "a732ab133004ed8ca00efd3fe4e1b76d3e0419283b2faa8d297a53b52bb8e1e8",
+      "Bytes": 4731
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/display.rs",
+      "SHA256": "0420bcf17983d6942ac77370ca38b3a9dbce932989961dc663cf195a0d17462e",
+      "Bytes": 6854
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/dsp.rs",
+      "SHA256": "553620770d8e9da946a9fce1d14c7e5c5d6ed35f76f7eab8e923ddb9d96be73d",
+      "Bytes": 12617
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/dsp/convolve.rs",
+      "SHA256": "71fe33d4a4d07ee1f3c63cf73fbf652519d15ec5ec5ed401e546b05216b38bc9",
+      "Bytes": 8676
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/dstorage.rs",
+      "SHA256": "e14fcbbf11fc8bf52d5d5f4f6dc43bea0bda431f53a3a2dbdd6cbdbbd71a786d",
+      "Bytes": 98537
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/fidelityfx.rs",
+      "SHA256": "f0db38d710a09a0a7a013835bb9799835122d8a09b7655f077eabfb0e977e799",
+      "Bytes": 21132
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/files.rs",
+      "SHA256": "f43502799a6ce71d7297f5ece30318f3bdbdbd37e51dd4cb48bf7ab8a1850be3",
+      "Bytes": 36310
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/gameinput.rs",
+      "SHA256": "dea10f67b72d7679521be8589068a9237ea43113a3a1df296c3eff936fbe199c",
+      "Bytes": 68873
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/gameinput/playstation.rs",
+      "SHA256": "0284819e319e0aa73b85c7ccfdee3e1701657cf792f0ff8450268e821859eb64",
+      "Bytes": 46529
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/kernel.rs",
+      "SHA256": "4b5213347c467931e51e49d37c01edb072434d241c35ef9487316362e52a4ab1",
+      "Bytes": 30343
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/lifecycle.rs",
+      "SHA256": "dc2582287ad293919882b81994fce005e3fb87bd67e9d87a50563bc1d694e5e8",
+      "Bytes": 28970
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/media.rs",
+      "SHA256": "bbf6c7a32a0778e9eca02682f8a60ffa5712f1deef1fb14198c5a4e878b11347",
+      "Bytes": 20739
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/mnk.rs",
+      "SHA256": "698eadb634a654490ef94c540b3b60d8ff12ae2139f91185c7118f87e6a1c6a7",
+      "Bytes": 9992
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/mod.rs",
+      "SHA256": "d2c6d08f581ed98842bafcdd79e4fe78c9dcf3bf1323721dca8b6d3f4b5be40d",
+      "Bytes": 1796
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/net.rs",
+      "SHA256": "f9ef92371fd5f2e717b436298cfaf9114c653f56bd0f43914e4a57b367989673",
+      "Bytes": 36474
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/rpcrt4.rs",
+      "SHA256": "218c53100b5e6e7b89847081ad3ad1b16ec2e784a75d7e62af8af174c1382d60",
+      "Bytes": 13478
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/speech.rs",
+      "SHA256": "e2f0e03544836420f4218733fd0bdfafdf9ccd3e517bcd00019c4dfae2d35491",
+      "Bytes": 5485
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/storage.rs",
+      "SHA256": "e830d4617df63797fd0658d3b835f5097dd8c7ae7126bdf14c904e7eac69e37a",
+      "Bytes": 7993
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xasync.rs",
+      "SHA256": "0ae219d299bf8463ab9f58195fbdee3cfdb5bfa84f52c5578aedab5d9a13af23",
+      "Bytes": 58428
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xg.rs",
+      "SHA256": "139ddb3627b6fa309517394c125787926cb068d2d534304327234e601501d81e",
+      "Bytes": 24939
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xgame.rs",
+      "SHA256": "87475a847a3302e569afb97773dba4a7108d3eccf72d8e71c1ce5a47f50a82de",
+      "Bytes": 10211
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xgameruntime.rs",
+      "SHA256": "4763cfe40edf54904a59a4bd4fd9bded7de736b29f694f01834e84353b82bb5b",
+      "Bytes": 11897
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xgamesave.rs",
+      "SHA256": "3684e7f1c550f96293f281511bafeec886b8dc767d0b448607cc3e3dd6130314",
+      "Bytes": 54338
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xgameui.rs",
+      "SHA256": "55c813ec13ffe8ffea752bc96ef58c05ee65751b3173cefad13f45309bb26e98",
+      "Bytes": 15003
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xmem.rs",
+      "SHA256": "62fd31cabbb019a4ab47d83558c248da10e2fd34f793839aba855145f4a4db3c",
+      "Bytes": 158611
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xnetworking.rs",
+      "SHA256": "f8164be01a9728c61f9320d56d984495518640fd7b6f7626d25e9ed83ff1493d",
+      "Bytes": 8991
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xpackage.rs",
+      "SHA256": "b19dbbaa36c6b18d550f1949325dd6b73a4b464e0b6d8af6e9dd0647d5d0d156",
+      "Bytes": 12851
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xstore.rs",
+      "SHA256": "6e943eeef871ed5d597de14411e1cb61cd8a2b1f1790422ae754a862f3823373",
+      "Bytes": 20686
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xsystem.rs",
+      "SHA256": "4e474a28d10905a7218944dc0e7974f1677ad82807322adaef0109f9468163d4",
+      "Bytes": 12933
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xuser.rs",
+      "SHA256": "6234c9f1debacf9aa182a387fda5c80651a043f5d3f0c71040734c737dc84e49",
+      "Bytes": 14234
+    },
+    {
+      "Path": "crates/victory-hle/src/registry.rs",
+      "SHA256": "21db26ea9b63720600c14aaf4243cff066e7a07ef89fba102d6895642d35d0ec",
+      "Bytes": 2530
+    },
+    {
+      "Path": "crates/victory-hle/src/runtime.rs",
+      "SHA256": "20c69d20e8ee0f0f4c480d1841bd4f362bfd15babe7cb4470d5aeea1d7ab3321",
+      "Bytes": 12619
+    },
+    {
+      "Path": "crates/victory-hle/tests/no_dll_planting.rs",
+      "SHA256": "773ebe9e22bb8cabd12b711850569fde35cc81eea3f2187d2f804291cd224e2f",
+      "Bytes": 1036
+    },
+    {
+      "Path": "crates/victory-loader/Cargo.toml",
+      "SHA256": "11e57d7ae630dc71962928f30cdba187607e0e74b3b305ad10b742c2be1d5966",
+      "Bytes": 956
+    },
+    {
+      "Path": "crates/victory-loader/src/console_insn_decode.rs",
+      "SHA256": "5169dd2713df660a5ece71c9598c70f6bcd9b994ac0504c78935c5660d86b4ce",
+      "Bytes": 11984
+    },
+    {
+      "Path": "crates/victory-loader/src/console_insn.rs",
+      "SHA256": "e4e68c9f58d276e4554406ecd86d80ab69257ec1992e96866331ac9b67571f5d",
+      "Bytes": 31517
+    },
+    {
+      "Path": "crates/victory-loader/src/crash.rs",
+      "SHA256": "b291bebfeba974e5ff7316733509442e6a6251118d99546bcaa0b8181866c54b",
+      "Bytes": 61127
+    },
+    {
+      "Path": "crates/victory-loader/src/frame_rate.rs",
+      "SHA256": "5bf4c2baaccdd063e71adf72fa0d518db0148bfdba61f6ba9615459908d3641d",
+      "Bytes": 15210
+    },
+    {
+      "Path": "crates/victory-loader/src/lib.rs",
+      "SHA256": "434ae0fef85e3608d5452c6d83df3e3ca5ca93fda56135a41fbc21c5a178a9b9",
+      "Bytes": 2628
+    },
+    {
+      "Path": "crates/victory-loader/src/prepare.rs",
+      "SHA256": "e618c2a3d6d8d2f3c0ee96206d8527e1586c43611efd4f990054e75ab2425d4c",
+      "Bytes": 11611
+    },
+    {
+      "Path": "crates/victory-loader/src/profile.rs",
+      "SHA256": "9b1a664d21682775eca82ad260d632342bf3c15ddd886cf7cf0181b9e0c31bd2",
+      "Bytes": 7288
+    },
+    {
+      "Path": "crates/victory-loader/src/publish.rs",
+      "SHA256": "78303a8fd4c5788b56704c752dab88f2bc314b645ca21a225cc22d80a10b2f5a",
+      "Bytes": 2930
+    },
+    {
+      "Path": "crates/victory-loader/src/resolve.rs",
+      "SHA256": "ba9a26fb3eaa7e6f9099104f4868177def7a31c00d401c30d5d9eb909059c856",
+      "Bytes": 927
+    },
+    {
+      "Path": "crates/victory-loader/src/stacks.rs",
+      "SHA256": "0797a180d64826ef6c1760c706d3483238146d314aa28314a3a9bd2cbfde9b4a",
+      "Bytes": 9072
+    },
+    {
+      "Path": "crates/victory-loader/src/threads.rs",
+      "SHA256": "ac216ed5dde889504301c2c983574d5579e40b30f73187d22ac35a7bf398b068",
+      "Bytes": 16411
+    },
+    {
+      "Path": "crates/victory-loader/src/thunks.rs",
+      "SHA256": "26e9a8367002288d42dda2cf0d8a19a710e94da2b5f19098cd52617d8e00910e",
+      "Bytes": 6926
+    },
+    {
+      "Path": "crates/victory-loader/src/tls.rs",
+      "SHA256": "8e0c0c0ac6ed74181cf1beab6d36032c2d20df0cb5ae3d7222f015e4cd1603ff",
+      "Bytes": 8688
+    },
+    {
+      "Path": "crates/victory-loader/src/windows.rs",
+      "SHA256": "9c31c2e3e8c568c2e3b1a88a3b1b559521402e118f1931b61bf663b7f96b91b3",
+      "Bytes": 16454
+    },
+    {
+      "Path": "crates/victory-loader/src/write_sites.rs",
+      "SHA256": "f596d9688d252e8b8378268e263f11ff81d485c159c3484678af692597c4d356",
+      "Bytes": 23316
+    },
+    {
+      "Path": "crates/victory-loader/tests/load_probe.rs",
+      "SHA256": "5609afdd6ebe046a7331ce5648bb0bb274c40398853ee8bab25d90799828672d",
+      "Bytes": 9920
+    },
+    {
+      "Path": "crates/victory-loader/tests/title_dlls.rs",
+      "SHA256": "aa0e985800ec7d8d30476f5648a7636528c9a7184d5ba283acbdf21b2a4c37fe",
+      "Bytes": 622
+    },
+    {
+      "Path": "crates/victory-pe/Cargo.toml",
+      "SHA256": "32e889f8bb8cdd3cadce516cd457b93abd48daa8f60187b5661edb73367b2c3c",
+      "Bytes": 331
+    },
+    {
+      "Path": "crates/victory-pe/src/image.rs",
+      "SHA256": "66d89f37a24f010a875f91dde5a13869926cfddee107a760938abbe3bee1b3f8",
+      "Bytes": 24988
+    },
+    {
+      "Path": "crates/victory-pe/src/implib.rs",
+      "SHA256": "80c12d1d2edef236e50fc89416f5cc8bb626f6fe081260f381dca2ccc8b27674",
+      "Bytes": 20362
+    },
+    {
+      "Path": "crates/victory-pe/src/layout.rs",
+      "SHA256": "365b33b06e34e61f668295ce3d821dfd5826fba2339607a9fdd527d0235a6fd0",
+      "Bytes": 10588
+    },
+    {
+      "Path": "crates/victory-pe/src/lib.rs",
+      "SHA256": "5708f3a48858633dbce59f09ec7da5b1ab256dd692a39f41397a8742cd21c2ac",
+      "Bytes": 1150
+    },
+    {
+      "Path": "crates/victory-pipeline/Cargo.toml",
+      "SHA256": "eec2ac125dc2842f19086e528436e906a026821dc5c5ae2dfdf292a1913cf042",
+      "Bytes": 470
+    },
+    {
+      "Path": "crates/victory-pipeline/src/cache.rs",
+      "SHA256": "d7a4487380c6630c3976143cfc98cc76d74fddc9463e92d3e2dbaa616f73b33e",
+      "Bytes": 7635
+    },
+    {
+      "Path": "crates/victory-pipeline/src/lib.rs",
+      "SHA256": "b87504b07e2095829ae5d667e7059e4efc88a54c9011c6946d0c51d619e324f3",
+      "Bytes": 988
+    },
+    {
+      "Path": "crates/victory-shader/benches/guard_runs.rs",
+      "SHA256": "fbfca3b41bee5a653366bd08b6438f6c466f7d76bfb7bd60972c9387e39a2413",
+      "Bytes": 1449
+    },
+    {
+      "Path": "crates/victory-shader/build.rs",
+      "SHA256": "257dfa8eca0d8d7d8cc37d9c90d88cacd73a52186da45a913653d48a72d8211f",
+      "Bytes": 2543
+    },
+    {
+      "Path": "crates/victory-shader/Cargo.toml",
+      "SHA256": "dac0f4f5bf0420c770c52e883b984eadb5d9d2cda980a0c635d77d56b5d4d714",
+      "Bytes": 1115
+    },
+    {
+      "Path": "crates/victory-shader/src/bvh.rs",
+      "SHA256": "eda3ab7e1f596f7ed510cf81c26e67090996cd8a21014fc71ec20b0d68e71d63",
+      "Bytes": 29743
+    },
+    {
+      "Path": "crates/victory-shader/src/dxbc.rs",
+      "SHA256": "413b1cbc40544681a3d04da534648661e630c583c45d05b3ef23b60fb7e7e2cc",
+      "Bytes": 6100
+    },
+    {
+      "Path": "crates/victory-shader/src/dxil.rs",
+      "SHA256": "958d40e3cdc789f4239cefd806574e30a7de492082526bcd2ce6af5fb4987700",
+      "Bytes": 6706
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/bitcode.rs",
+      "SHA256": "6e023ff1cac230e35df87caaf1887a09b176b5bde5224ce3bbb1d1f646d86503",
+      "Bytes": 42014
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/bitcode/census.rs",
+      "SHA256": "fcc7bd24f44aedc86cec758be7045b1a503e1fd795b20d856a96a491cdb5302a",
+      "Bytes": 6164
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/bitcode/opt.rs",
+      "SHA256": "b054a753f077875d7f05f0f211aa15d368e062c80fce4a27072cb8c301f7b1d5",
+      "Bytes": 86619
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/container.rs",
+      "SHA256": "4757e29846daf7d3931f138e3be28cd626e10f623c5debf452d22516f3aedc4f",
+      "Bytes": 17260
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/cube_lod_tests.rs",
+      "SHA256": "ec6d07ede7607cd55568afc7275487e08faa523b7dc957e02c10445f33cec31e",
+      "Bytes": 5121
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/diff_tests.rs",
+      "SHA256": "0c966629fad34b995730c9e202309df88bf303557061a26017f61d60fb0aaf45",
+      "Bytes": 52325
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/filter3d_tests.rs",
+      "SHA256": "a40dbcbb5c71de58264b4e628a366c2bc27132470c40efeeb1cb7e4b4a07ab0a",
+      "Bytes": 6394
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/host.rs",
+      "SHA256": "de93c9a7d59b11b662b5c50ce84f6a6ea8c54e0f94651845c890a7a29b4a527c",
+      "Bytes": 66320
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/intersect_tests.rs",
+      "SHA256": "4c7a49abaf75f57f030cdfb13e4b438e63819f5457561deb0fcc801e291e405b",
+      "Bytes": 26063
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/intersect.rs",
+      "SHA256": "7681cbd968c40f17b2d1f5b47a5b4a0092c6c55c7f7d77c1663b6f8c8ae447ad",
+      "Bytes": 29862
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/lower.rs",
+      "SHA256": "ee0cb7ccb4af36d2ce41cf72033039c9b5fddc3a397f6f9fa0e45d0f93eb27ab",
+      "Bytes": 633158
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/mod.rs",
+      "SHA256": "586e4f700dacf4dc02464e136d66937f447929682407b13e03c5a664d1cf6d6f",
+      "Bytes": 141070
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/own_bits.rs",
+      "SHA256": "bb6d947a211292f190924f7f25f54b35924be4f40813e5bc909ea9c1e61f6fe4",
+      "Bytes": 36847
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/permlane_tests.rs",
+      "SHA256": "93dc3816d5ebc42eb27382b334ba330fa789183473237e88b7325ce36852bd24",
+      "Bytes": 10804
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/probe_tests.rs",
+      "SHA256": "8341a2b31fc9ff15c61fe813f8f86a6932e1e4a8c7689b96a8ad274c14cc3a25",
+      "Bytes": 3055
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/rect.rs",
+      "SHA256": "1c6c9756654a27ea81b124182a8e21135e6c7f75980e16c6903bc912bffb70b2",
+      "Bytes": 19230
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/sampler.rs",
+      "SHA256": "c3c2ecb7e5d9aaf8d876c3bfdc28edd352d380076a6b90193058084f882f3838",
+      "Bytes": 7483
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/shader.rs",
+      "SHA256": "694b565c81ab88389b007d8a6e0e4ddbca2448121f772e8bd245e6186d1d9b11",
+      "Bytes": 40883
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/size_tests.rs",
+      "SHA256": "feac08a488c9c782f2a1974b214ddf89c90a059662d54943667c89c6380de925",
+      "Bytes": 13499
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/threading.rs",
+      "SHA256": "2432eb8c9de3683d16c12a156e5d6cb39d349011c7b8d90e1bf1b0a3fcbba384",
+      "Bytes": 7671
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/validator.rs",
+      "SHA256": "91fb47d57af8cb4c9f4e7b5acf8ae8e22f2877b20767dd95a1cfed4d7fab05cc",
+      "Bytes": 7713
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/valu_tests.rs",
+      "SHA256": "fc15f0a104f94ab0a4c66f83f22ed2eb1ec48f21c7471ad03a5d6e1222400405",
+      "Bytes": 90564
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/water_tile_slots.rs",
+      "SHA256": "7a0caa5cb29d006d54348d87a1a61488cf611fd786915867681384e286ca9cd3",
+      "Bytes": 7306
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/waterfall_tests.rs",
+      "SHA256": "be23ebc55da1b9c96aaa8e3c4ba83ceaaa53baf35f077cd614cc9ec977e4487f",
+      "Bytes": 16818
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/wave.rs",
+      "SHA256": "8e1b8e1e7d78ce1af163cd9ba26d6a854e87744b7d3a63bfd2ada5f4545a40a5",
+      "Bytes": 47844
+    },
+    {
+      "Path": "crates/victory-shader/src/emit/wave64_tests.rs",
+      "SHA256": "31ee89ee451a9e367e3ef2a824da9a1305f011e7277b989557bc5e46fd570698",
+      "Bytes": 53045
+    },
+    {
+      "Path": "crates/victory-shader/src/gfx10/fields.rs",
+      "SHA256": "55495572f662e620646f4ad1eb40f095061885f679954ba35b11c9fdabd9b979",
+      "Bytes": 30491
+    },
+    {
+      "Path": "crates/victory-shader/src/gfx10/mod.rs",
+      "SHA256": "1c38b8820cf244ed44a63dd0ac9fe3acd6bd467e1de473d77483a9f6f8198e32",
+      "Bytes": 18074
+    },
+    {
+      "Path": "crates/victory-shader/src/gfx10/opcodes.rs",
+      "SHA256": "1ee1228584a611b26cae949efb248fe00fd5e835a550353cc1d33c2f7c262acc",
+      "Bytes": 42194
+    },
+    {
+      "Path": "crates/victory-shader/src/gfx10/sp3.rs",
+      "SHA256": "b3d2978fe3da9aff4fafe121e4a15b4942c6e4cddef7ae851b4c7f1755c22238",
+      "Bytes": 30420
+    },
+    {
+      "Path": "crates/victory-shader/src/io.rs",
+      "SHA256": "41a52dc647a7b9e8e2540a998fbe916348dea0c78a3b478ef5dff85b664987ce",
+      "Bytes": 33908
+    },
+    {
+      "Path": "crates/victory-shader/src/ir.rs",
+      "SHA256": "4fe056d6ea0b2ef60e0edcc581635f14b4034d79663eab005d0dfdbcbdb19520",
+      "Bytes": 82250
+    },
+    {
+      "Path": "crates/victory-shader/src/lib.rs",
+      "SHA256": "f73c7168fc4e22679f6b33fb17c948c178995eeab35b98677e459bb42cd82181",
+      "Bytes": 1291
+    },
+    {
+      "Path": "crates/victory-shader/src/native.rs",
+      "SHA256": "16db605d769d5c02c6f39a3cd6b3520bd03b2b42899c8b156deb786296f481be",
+      "Bytes": 45912
+    },
+    {
+      "Path": "crates/victory-shader/src/resource.rs",
+      "SHA256": "1a0dd1cff5e28f524fb4d2ca2c9375c575ff07270b0e1fe7f4cd6ef1fe4c4461",
+      "Bytes": 166212
+    },
+    {
+      "Path": "crates/victory-shader/src/spill.rs",
+      "SHA256": "1ade618eaa227b893a723ffc14622a8782daa99c1dcb27a7d18830b83cade5c1",
+      "Bytes": 14632
+    },
+    {
+      "Path": "crates/victory-shader/src/structure.rs",
+      "SHA256": "1fac153d7414e3a410b8608542246eb9227c4fa081aa874cfa4ccec969e4c13d",
+      "Bytes": 70530
+    },
+    {
+      "Path": "docs/architecture.md",
+      "SHA256": "5ed238ac59a45a778110423318fadfdf01ebf047ef308baf3cc83dc8f9abf1e4",
+      "Bytes": 5399
+    },
+    {
+      "Path": "docs/asset-policy.md",
+      "SHA256": "e036456f77ab12ed4d334d16c9019ee66f5f7843b82b607732126ade96e3c862",
+      "Bytes": 2591
+    },
+    {
+      "Path": "docs/bug-journal.md",
+      "SHA256": "ab3641f782e6a3e6a3e8d4d54df72870be739b952cfad11a27ea45bb88331348",
+      "Bytes": 10366
+    },
+    {
+      "Path": "docs/dlss.md",
+      "SHA256": "d2cc969f5e9973d1cae8075663d38ecc02f1a9dbfd7b555bec2b38b2b3989a38",
+      "Bytes": 20064
+    },
+    {
+      "Path": "docs/findings.md",
+      "SHA256": "b76952d39e773124b884f483683825130f13dc209a08a15f9a28a2c794960476",
+      "Bytes": 6516
+    },
+    {
+      "Path": "docs/fork-ray-tracing.md",
+      "SHA256": "cb79c38655871b9bcbb46c7acae9a7ad660c3fa4b97abfbe2ecbad385d4c8f7d",
+      "Bytes": 10125
+    },
+    {
+      "Path": "docs/mouse-keyboard-update.md",
+      "SHA256": "ebfa239ad873227ca2578bb14994ac9b910f6448ad568380aee8ca0899e4e0d1",
+      "Bytes": 4639
+    },
+    {
+      "Path": "docs/mouse-keyboard-validation.json",
+      "SHA256": "90fe34dcba6beda66356e975b034b8433b06dabb501a3589836c28fa13677b87",
+      "Bytes": 2264
+    },
+    {
+      "Path": "docs/README-foxhound.md",
+      "SHA256": "3ca3e0f0b1cad0cea14969b18281bb74e1e4d8626c59f41fdb32dcb0ece9a57d",
+      "Bytes": 10368
+    },
+    {
+      "Path": "docs/README-fxceless.md",
+      "SHA256": "ea8becc9d7fd8c9c63c720639c436c457e514a8927b38f55ece7728d860c8626",
+      "Bytes": 20560
+    },
+    {
+      "Path": "docs/replay.md",
+      "SHA256": "47c83acc77ba09d2872af5ed448f90beafe9ff4926becfefff2f3f80fb8cd2a9",
+      "Bytes": 10976
+    },
+    {
+      "Path": "docs/reviewed-fixes.md",
+      "SHA256": "1541eb680bdd136c610bc6fd88f0548992cf33707b5651db53a9e14a95930bf6",
+      "Bytes": 5029
+    },
+    {
+      "Path": "docs/reviewed-source-manifest.json",
+      "SHA256": "6077802831567f8a362e2824eab74e935695e939de483a22f95846b929ac29e7",
+      "Bytes": 48681
+    },
+    {
+      "Path": "docs/validation-summary.json",
+      "SHA256": "17407c566a7fba65b4bb12c741b23ebe0a8d282007e56779e4107fc118ccf6fa",
+      "Bytes": 1451
+    },
+    {
+      "Path": "Get-NVIDIA-DLSS.cmd",
+      "SHA256": "bafe998192043813c0e85133c5450e561f10bd11b50693f6d8e4a38ec560e8f8",
+      "Bytes": 524
+    },
+    {
+      "Path": "LICENSE",
+      "SHA256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "Bytes": 35149
+    },
+    {
+      "Path": "PLAY_FRAMEGEN.cmd",
+      "SHA256": "ff32995f993db6dad2ac22716e0d8103af5cfbdb7252dfea5144f305a9da9d36",
+      "Bytes": 1625
+    },
+    {
+      "Path": "Play-VIctory.cmd",
+      "SHA256": "ccc25aae4de49108139b8afa80088013e42c27748a239a0ce28543998221ed2a",
+      "Bytes": 2179
+    },
+    {
+      "Path": "README.md",
+      "SHA256": "6b7f67eb69f71b49c7730f1002014f34d0fa826de47d21cd7ff56fc6cf2a3f5a",
+      "Bytes": 7241
+    },
+    {
+      "Path": "rust-toolchain.toml",
+      "SHA256": "8acc19cc0cfc3ea88541de758d7f1a877c282d656174373c35d96dbd0dacd77c",
+      "Bytes": 123
+    },
+    {
+      "Path": "rustfmt.toml",
+      "SHA256": "450b6d2991f1516233ff1d17723ef182920ba47b51b8c07713f648f9cdd047d2",
+      "Bytes": 48
+    },
+    {
+      "Path": "scripts/faultbook.py",
+      "SHA256": "4304663b3c283dd5d251c1f4f8f9266136ccb8d13ec081b2c16014ba3e01e4f8",
+      "Bytes": 6290
+    },
+    {
+      "Path": "scripts/fullscreen.ps1",
+      "SHA256": "35a8d11decd4a6d3f33df7a178559ddac1785ec830195d862c8f253a43fba94a",
+      "Bytes": 2129
+    },
+    {
+      "Path": "scripts/get-d3d12.ps1",
+      "SHA256": "b993aa25697fb9663a308383dc338cbc9abf3d90fc18bf02db49f61b779e7f6c",
+      "Bytes": 4153
+    },
+    {
+      "Path": "scripts/get-mfg-unlocker.ps1",
+      "SHA256": "9836da4ef3157c6cb14ed824befca57a1961844a1955bb942fcb4d52ec4240c6",
+      "Bytes": 3553
+    },
+    {
+      "Path": "scripts/get-nvidia-sdks.ps1",
+      "SHA256": "35016f66731dd4faa5bc1febf7f41db306263c78178af863f4367f757482df54",
+      "Bytes": 8310
+    },
+    {
+      "Path": "scripts/play-foxhound.ps1",
+      "SHA256": "8b745fb353f40978b185784a445b6cc501b5555b5e41a00925537e5d3719aaf8",
+      "Bytes": 11924
+    },
+    {
+      "Path": "scripts/play-framegen.ps1",
+      "SHA256": "e106c8a56249560e6ff947c77d83bb77a10c2cb78e1b7e501e0f351a41d2b77c",
+      "Bytes": 8574
+    },
+    {
+      "Path": "scripts/play-nvidia.ps1",
+      "SHA256": "17298f7c7dc2151a5f2c4ce31f0a79990f0ac272c7bccace49aa6886a6af8f90",
+      "Bytes": 249
+    },
+    {
+      "Path": "scripts/play.ps1",
+      "SHA256": "c2b8a9b0285d331b92edcfb81ce2c761a5684d6822e582a4830e658048bbc3a3",
+      "Bytes": 2330
+    },
+    {
+      "Path": "tests/fixtures/hle-probe/build.rs",
+      "SHA256": "c9a86019187489643d61f6f9d4350cc8d6e191c5c113e7f60d19a134908b3478",
+      "Bytes": 143
+    },
+    {
+      "Path": "tests/fixtures/hle-probe/Cargo.lock",
+      "SHA256": "2d87ca14929b3cf85f145055ba9b748eb4ca1ed433295496d8aeb5b79233b139",
+      "Bytes": 153
+    },
+    {
+      "Path": "tests/fixtures/hle-probe/Cargo.toml",
+      "SHA256": "4d158948f66acb5710cfbd7ed817b47a71eb1f0c042b093ba43dfaba83bff133",
+      "Bytes": 481
+    },
+    {
+      "Path": "tests/fixtures/hle-probe/src/lib.rs",
+      "SHA256": "de2d6eef5cc8facaa979e01247c43cb7cc29309c53ac1d62583c646c740f9d1b",
+      "Bytes": 3994
+    },
+    {
+      "Path": "victory.example.toml",
+      "SHA256": "359fb1233eacdb60e94922b1560365a434c4e31329196ecd822c0cf2072448e8",
+      "Bytes": 778
+    },
+    {
+      "Path": "xtask/Cargo.toml",
+      "SHA256": "03537f969d30452dd3c153f122b245c8a5ad87681738cad7fe3ce8c6978fcb69",
+      "Bytes": 348
+    },
+    {
+      "Path": "xtask/src/main.rs",
+      "SHA256": "6897842371bc06d9e3d0bd06859f7fa635f4eedfe91f71725905b8ff5f8474da",
+      "Bytes": 1547
+    },
+    {
+      "Path": "xtask/src/policy.rs",
+      "SHA256": "b40c2798d82ca9599001db865f82c128e5d1a30c2384c63489874d38ca967105",
+      "Bytes": 10191
+    }
+  ]
+}
