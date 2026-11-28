@@ -109,6 +109,18 @@ fn parse(file: &str) -> Result<Bindings, String> {
     Ok(b)
 }
 
+/// Primary keys from the exact same parser used for gameplay input.
+pub(crate) fn prompt_keys(file: &str) -> Result<Vec<(String, Option<u8>)>, String> {
+    let b = parse(file)?;
+    let mut out: Vec<_> = BUTTONS.iter().map(|&(name, bit)| {
+        (name.to_owned(), b.buttons.iter().find(|(_, mask)| *mask == bit).map(|(key, _)| *key))
+    }).collect();
+    for (i, name) in ["LT", "RT"].iter().enumerate() {
+        out.push(((*name).to_owned(), b.axes[i].first().copied()));
+    }
+    Ok(out)
+}
+
 fn load() -> Option<Bindings> {
     let file = std::env::var_os("VICTORY_MNK_BINDINGS")?;
     match std::fs::read_to_string(file)
@@ -304,6 +316,16 @@ mod tests {
         assert!(m.stick[0] > 0.0);
         m.update_look([0, 0], start + dt * 17, dt, 0.135);
         assert_eq!(m.stick, [0.0; 2]);
+    }
+
+    #[test]
+    fn prompt_keys_follow_the_input_parser_and_first_alternative() {
+        let keys=prompt_keys("A=Enter,Shift\nY=0x45\nRT=Mouse5\n").unwrap();
+        assert_eq!(keys.iter().find(|(name,_)|name=="A").unwrap().1,Some(13));
+        assert_eq!(keys.iter().find(|(name,_)|name=="Y").unwrap().1,Some(b'E'));
+        assert_eq!(keys.iter().find(|(name,_)|name=="RT").unwrap().1,Some(6));
+        assert_eq!(keys.iter().find(|(name,_)|name=="B").unwrap().1,None);
+        assert!(prompt_keys("Y=not-a-key").is_err());
     }
 
     #[test]

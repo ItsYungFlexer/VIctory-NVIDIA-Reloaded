@@ -158,6 +158,13 @@ pub fn run(
         None => println!("build          unknown ({hash})"),
     }
 
+    #[cfg(windows)]
+    if execute && std::env::var("VICTORY_MNK_HUD").as_deref() == Ok("1")
+        && std::env::var("VICTORY_MNK").as_deref() == Ok("1")
+    {
+        crate::keyboard_hud::install(&cfg, exe.parent().unwrap_or(Path::new(".")));
+    }
+
     // A 1440p output instead of the Series X's 4K one (`native_1440p`): the
     // patched image goes to a folder of its own, beside the stock one.
     let render_1080p = std::env::var("VICTORY_RENDER_1080P").as_deref() == Ok("1");

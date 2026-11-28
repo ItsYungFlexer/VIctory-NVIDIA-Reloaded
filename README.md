@@ -6,6 +6,7 @@ This repository contains translator source, documentation, and format constants 
 
 ## Changes in this snapshot
 
+- First native keyboard HUD candidate: nine common prompt sprites use the current input profile's primary bindings and simple keycaps. Includes restart-required ON/OFF selection and a preview/verification command. See [scope, audit and rollback](docs/keyboard-hud-candidate.md).
 - Experimental checked texture retention: reject a reused slot's old texture when sampled data differs, while preserving normal fallback on unreadable memory. See [audit, limits, and rollback](docs/checked-texture-retention.md). Gameplay benefit and performance are not established.
 - Adds the mouse/keyboard features from upstream v2026.11.28.02 and .03: mouse camera, WASD, F1 input release, live key/mouse remapping, and sensitivity controls. See [update and security review](docs/mouse-keyboard-update.md).
 - Cancels key capture on focus loss, preserves custom profiles, and avoids competing legacy mouse capture.

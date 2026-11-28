@@ -71,7 +71,7 @@ const RIGHT_STICK: u32 = 0x2000;
 
 #[cfg(windows)]
 #[path = "mnk.rs"]
-pub(super) mod mnk;
+pub(crate) mod mnk;
 
 /// Devices: host pad slots, the keyboard's stand-in pad, the keyboard.
 const PADS: usize = 4;

@@ -1,0 +1,144 @@
+{
+  "Candidate": "First native keyboard HUD, nine common prompt sprites",
+  "BaselinePublishedCommit": "01692c0c1e9f98e1e63b8cff9ef5e73a0032f764",
+  "ReviewedUpstreamConcept": "812e721da6fe0e0aec99a40f1c8c66ab42d5627f",
+  "AuditedBeforeRepositoryApplication": true,
+  "GitHubDiscussionTreatedAsUntrusted": true,
+  "TestsPassed": 177,
+  "TestsFailed": 0,
+  "TestsIgnored": 2,
+  "IgnoredReasons": [
+    "Physical PlayStation pad required",
+    "Disk throughput benchmark intentionally ignored"
+  ],
+  "Suites": [
+    {
+      "Suite": "Descriptor-and-retention",
+      "Passed": 54,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "DirectStorage",
+      "Passed": 19,
+      "Failed": 0,
+      "Ignored": 1
+    },
+    {
+      "Suite": "Display-image",
+      "Passed": 2,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "HUD-location-cache",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Input-and-mouse",
+      "Passed": 29,
+      "Failed": 0,
+      "Ignored": 1
+    },
+    {
+      "Suite": "Keyboard-HUD",
+      "Passed": 8,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Launcher-and-warm",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Menu-and-bindings",
+      "Passed": 7,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Mesh-dispatch",
+      "Passed": 9,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Pipeline-queue",
+      "Passed": 10,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Same-list-depth",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-lane-GPU",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Shader-optimizer",
+      "Passed": 12,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Stencil",
+      "Passed": 1,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Upload-retry",
+      "Passed": 3,
+      "Failed": 0,
+      "Ignored": 0
+    },
+    {
+      "Suite": "Window-and-focus",
+      "Passed": 11,
+      "Failed": 0,
+      "Ignored": 0
+    }
+  ],
+  "NativePromptMoviePreparationVerified": true,
+  "NativePromptMovieOffset": 293433344,
+  "NativePromptStoredBytes": 9644,
+  "NativePromptUncompressedBytes": 28148,
+  "NonShapeTagsPreserved": true,
+  "IndependentInflateVerificationPassed": true,
+  "CustomPrimaryBindingsVerified": [
+    "A=Enter",
+    "Y=E",
+    "LB=Mouse4",
+    "RT=Mouse5"
+  ],
+  "ArchiveSHA256Before": "e5af629ef458bb7be55cae3dc890c69613c8028060ac765d54a4ccd73991640c",
+  "ArchiveSHA256After": "e5af629ef458bb7be55cae3dc890c69613c8028060ac765d54a4ccd73991640c",
+  "ArchiveUnmodified": true,
+  "MeasuredPreparationSeconds": {
+    "CachedRounded": 0.0,
+    "FirstScanRounded": 0.2
+  },
+  "DependenciesToolchainAndBuildScriptsChanged": false,
+  "OfflineLockedBuild": true,
+  "AssetPolicy": "Passed; no game-derived assets or binaries included in repository",
+  "ExeSHA256": "77656f5097a35218269b8268da2f5485c5cfc5521adce3189fc489bb4f56ceae",
+  "ExeBytes": 11531776,
+  "GameExecuted": false,
+  "GameplayValidated": false,
+  "PerformanceValidated": false,
+  "AntivirusClearance": false,
+  "AntivirusStatus": "Candidate Defender scan failed with 0x80004005; no VirusTotal result for this candidate",
+  "Rollback": "VICTORY_MNK_HUD=0 or the separate previous executable",
+  "Toolchain": "Rust 1.98.1, MSVC x64, release, target-cpu=native",
+  "CompletedUtc": "2026-11-28T17:43:01.5490886Z"
+}

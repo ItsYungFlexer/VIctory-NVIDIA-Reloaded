@@ -149,8 +149,9 @@ extern "system" fn open_file(_: Factory, path: *const u16, iid: *const Guid, out
     tracing::info!(path = name, iid = iid_text(iid), "dstorage: file opened");
     // SAFETY: a handle we just opened and nobody else owns.
     let file = unsafe { std::fs::File::from_raw_handle(handle) };
+    let patches = crate::keyboard_hud::for_file(&name, &file);
     let files = Files::new(file, Io::chosen());
-    let file = Instance::create(Object::new("dstorage file", &FILE_VTABLE), File { files });
+    let file = Instance::create(Object::new("dstorage file", &FILE_VTABLE), File { files, patches });
     if stream_log::on() {
         stream_log::line(format_args!("F\t{:x}\t{kept}", file as usize));
     }
@@ -278,6 +279,7 @@ static FACTORY_VTABLE: Methods<16> = Methods([
 
 struct File {
     files: Files,
+    patches: Option<std::sync::Arc<[crate::keyboard_hud::Patch]>>,
 }
 
 /// How files are read (`VICTORY_DSTORAGE_IO`).
@@ -1569,9 +1571,8 @@ fn read_into(request: &Request, out: &mut [u8]) -> Result<(), HRESULT> {
         return Ok(());
     }
     // SAFETY: a file object we created; the title keeps it open.
-    let files = &unsafe { &*request.source.cast::<Instance<File>>() }
-        .state
-        .files;
+    let state = &unsafe { &*request.source.cast::<Instance<File>>() }.state;
+    let files = &state.files;
     let started = std::time::Instant::now();
     let (mut done, mut tries) = (0, 0);
     let result = loop {
@@ -1581,6 +1582,9 @@ fn read_into(request: &Request, out: &mut [u8]) -> Result<(), HRESULT> {
         let error = match files.read_at(&mut out[done..], request.offset + done as u64) {
             Ok(0) => break Err(END_OF_FILE),
             Ok(n) => {
+                if let Some(patches) = &state.patches {
+                    crate::keyboard_hud::apply(patches, &mut out[done..done + n], request.offset + done as u64);
+                }
                 done += n;
                 continue;
             }
@@ -2143,6 +2147,35 @@ mod tests {
         assert_ne!(opener.join().unwrap(), 0);
         // SAFETY: as above, all of it readable.
         assert_eq!(unsafe { std::slice::from_raw_parts(at as *const u8, plain.len()) }, plain);
+    }
+
+    #[test]
+    fn keyboard_hud_is_applied_before_decompression_in_each_io_mode() {
+        let plain=pattern(300_001);
+        let dir=tempfile::tempdir().unwrap();
+        let path=dir.path().join("data.rpf");
+        std::fs::write(&path,&plain).unwrap();
+        let text=pattern(5000);
+        let new=compress_zlib(&text);
+        let (at,len)=(40_000usize,new.len());
+        let mut expected=plain.clone();
+        expected[at..at+len].copy_from_slice(&new);
+        for mode in [Io::One,Io::Handles,Io::Overlapped,Io::Direct] {
+            let files=Files::open_for_test(path.to_str().unwrap(),mode);
+            let patches=Some(crate::keyboard_hud::test_patch(at as u64,&plain[at..at+len],&new));
+            let source=Instance::create(Object::new("dstorage file",&FILE_VTABLE),File {files,patches});
+            for (from,n) in [(0,100_000),(39_000,1001),(at+len-1,500),(10,20)] {
+                let mut out=vec![0;n];
+                let r=request(0,out.as_mut_ptr().cast(),n,source,from as u64,n);
+                assert_eq!(execute(&r),Ok(()),"{mode:?}");
+                assert_eq!(out,expected[from..from+n]);
+            }
+            let mut out=vec![0;text.len()];
+            let r=request(ZLIB,out.as_mut_ptr().cast(),text.len(),source,at as u64,len);
+            assert_eq!(execute(&r),Ok(()),"{mode:?}: zlib");
+            assert_eq!(out,text);
+            assert_eq!(release::<File>(source.cast()),0);
+        }
     }
 
     /// What ways of reading a file give, at `VICTORY_BENCH_FILE` (a file of
