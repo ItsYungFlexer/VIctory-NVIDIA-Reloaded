@@ -1,0 +1,90 @@
+{
+  "Base": "6e745635b9542cab9b93793383b7129c97a89dc0",
+  "Upstream": "829188e969ffd2907e5867c5d9aca29bd91cb1b6",
+  "CandidateFiles": [
+    {
+      "Path": "crates/victory-core/src/logging.rs",
+      "SHA256": "7253e745f6c40ad97c360a46543098fbf18101c34f90d162b225040297209136"
+    },
+    {
+      "Path": "crates/victory-pipeline/src/cache.rs",
+      "SHA256": "dbc53c54b68711d573387d8c40d4eb5d51aa0b647ff2367ad62dde67378faad4"
+    },
+    {
+      "Path": "crates/victory-gpu/src/pipeline/known.rs",
+      "SHA256": "6aa856b0a653713b4d66c235f7105e3408e05c7eb6c0f861a2dfd9fda6cbed91"
+    }
+  ],
+  "PreservedInputs": [
+    {
+      "Path": "Cargo.toml",
+      "SHA256": "b0c40b80765986e0a8e5bcc678e88bd06ad9d74a7096a3576803d8eee743790e"
+    },
+    {
+      "Path": "Cargo.lock",
+      "SHA256": "8c88375981c5c09f897b951e301db841c6fe54a4cad553c66c819cf1ed625b65"
+    },
+    {
+      "Path": "rust-toolchain.toml",
+      "SHA256": "8acc19cc0cfc3ea88541de758d7f1a877c282d656174373c35d96dbd0dacd77c"
+    },
+    {
+      "Path": ".cargo/config.toml",
+      "SHA256": "716b49c90c25aeeebc4b0359b111a62927d166a1d7f02c4fe83b89d55fb74887"
+    },
+    {
+      "Path": "apps/victory/build.rs",
+      "SHA256": "6b5bdea823dbca49cc7081c54f251a8f43cc58b7e7e7398845c2dc5568901069"
+    },
+    {
+      "Path": "crates/victory-gpu/build.rs",
+      "SHA256": "f8d8c784d789ce265f46325971d2f3ea1cc93796e5f748e5e4ee55700b1a14f9"
+    },
+    {
+      "Path": "crates/victory-shader/build.rs",
+      "SHA256": "257dfa8eca0d8d7d8cc37d9c90d88cacd73a52186da45a913653d48a72d8211f"
+    },
+    {
+      "Path": "apps/victory/src/play.rs",
+      "SHA256": "ef476cb78ee83e4df1856b0510078b296571df237293a4dd593ca3207bd57fc5"
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/xmem.rs",
+      "SHA256": "62fd31cabbb019a4ab47d83558c248da10e2fd34f793839aba855145f4a4db3c"
+    },
+    {
+      "Path": "crates/victory-formats/src/bcpack.rs",
+      "SHA256": "f1c465903d786d13013a9dc8e6e4c1a3e533c6c0da0cf50dd746d489b444ed20"
+    },
+    {
+      "Path": "crates/victory-gpu/src/descriptor/host.rs",
+      "SHA256": "208194ff72dacb1e34c361620626c574fc62d2dc35c74966c717058b759846a1"
+    },
+    {
+      "Path": "crates/victory-gpu/src/shader_cache.rs",
+      "SHA256": "faabeabbb3e416adf012e7b5b11130e4b8cd01e2dcf8a4a4608f4c18f746d7e5"
+    },
+    {
+      "Path": "crates/victory-hle/src/modules/mnk.rs",
+      "SHA256": "0c01bc0c4c792a9875dfb69eb28a14631c9f9450dac8d0b5d3cad225e19e12dd"
+    }
+  ],
+  "ExecutionApproved": true,
+  "Validation": "Release compilation passed (locked/offline), no warnings reported; static diff and post-build input hashes passed. Owner requested no tests or candidate execution. New EXE antivirus and gameplay verification pending.",
+  "BuildOutput": {
+    "Path": "victory-reviewed-performance.exe",
+    "SHA256": "29950bb5a91bf8d1744bf48fbc06359368435f8a21687886c6ce331c1fefae1f",
+    "Bytes": 11660288,
+    "TestsExecuted": false,
+    "MainExeExecuted": false,
+    "GameExecuted": false,
+    "Antivirus": "Not scanned"
+  },
+  "Publication": {
+    "Repository": "ItsYungFlexer/VIctory-NVIDIA-Reloaded",
+    "Branch": "candidate/performance-20261129",
+    "Parent": "d9d1edc9336f01974814fe65ae8056a48035e0cc",
+    "BaseTree": "742d94460b103fc29431f2114ecd638a6fd753e2",
+    "MainChanged": false
+  }
+}
