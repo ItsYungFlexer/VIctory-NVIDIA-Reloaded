@@ -1,0 +1,78 @@
+{
+  "build": {
+    "SourcePins": [
+      "409d3a7c241096b4c73ee2e71f992d768cc03406",
+      "d7df0d99389ec852529047401b4d338a8f5d66ee"
+    ],
+    "Success": true,
+    "GameExecuted": false,
+    "Stage": "Complete",
+    "StartedUtc": "2026-11-29T07:20:34.6934194Z",
+    "Error": null,
+    "SHA256": "243a962c7094c0f79230945d89091ba31b832e7cdaf2541d6c501e1e29849253",
+    "Bytes": 11550208,
+    "CompletedUtc": "2026-11-29T07:22:40.5728730Z"
+  },
+  "suites": [
+    {
+      "suite": "Descriptor-and-retention",
+      "passed": 57,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "Keyboard-HUD",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "Launcher-defaults",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "Mesh-dispatch",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "Retention-menu",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "suite": "Shadow-and-windows",
+      "passed": 39,
+      "failed": 0,
+      "ignored": 2
+    }
+  ],
+  "totals": {
+    "passed": 130,
+    "failed": 0,
+    "ignored": 2
+  },
+  "runtimeSourceSha256": {
+    "apps/victory/src/play.rs": "9c161cdeb640843c986214e38cb86defb1928aeafd0a2f407dfc2310a91bc41b",
+    "crates/victory-gpu/src/descriptor/host.rs": "208194ff72dacb1e34c361620626c574fc62d2dc35c74966c717058b759846a1",
+    "crates/victory-gpu/src/draw.rs": "bd15933f045f20a65f22f34ad069c0ce4928a8ce40dd0701064df126805d0835",
+    "crates/victory-gpu/src/host.rs": "7a9b8ecc74c4985f2f3d04b7daf0ea29e183553f8f78d4b05d2a1f9ffe841e1e",
+    "crates/victory-gpu/src/host/menu.rs": "ec262228b9ecab6852e50f8f478648cc3e2ccfeb5d7da72d068528f5c5dcb608"
+  },
+  "sourceBaseline": "a26462ceca64456ab81f0619d5b2472073572322",
+  "assetPolicy": "passed",
+  "cliHelp": "play --help passed",
+  "gameplayValidated": false,
+  "performanceMeasured": false,
+  "vehicleWindowPatchIncluded": false,
+  "defaultRetention": "1 (NORMAL)",
+  "rollback": [
+    "Original HUD EXE preserved",
+    "Set VICTORY_GONE_NEUTRAL=0 and VICTORY_TEXTURE_RECHECK_CLAIMS=0, keeping normal retention, for an isolated comparison"
+  ],
+  "limits": "Neutral fallback is not the original texture; placeholder/pop-in and unrelated rendering faults can remain. No zero-flicker/FPS/stability promise."
+}

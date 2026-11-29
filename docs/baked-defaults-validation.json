@@ -1,0 +1,51 @@
+{
+  "baseline": "c4c32eea0cade1b73e19a3ef543d812f0ff263a2",
+  "branch": "candidate/baked-streaming-defaults",
+  "build": {
+    "SourcePins": [
+      "409d3a7c241096b4c73ee2e71f992d768cc03406",
+      "d7df0d99389ec852529047401b4d338a8f5d66ee"
+    ],
+    "Success": true,
+    "GameExecuted": false,
+    "Stage": "Complete",
+    "StartedUtc": "2026-11-29T08:09:53.9646736Z",
+    "Error": null,
+    "SHA256": "86757dba4f5185ef1f27b8f6069d3e6055cf78a97c627e9d30d6518697ba3223",
+    "Bytes": 11550720,
+    "CompletedUtc": "2026-11-29T08:10:07.5609428Z"
+  },
+  "sourceSha256": {
+    "apps/victory/src/play.rs": "ef476cb78ee83e4df1856b0510078b296571df237293a4dd593ca3207bd57fc5",
+    "Cargo.lock": "8c88375981c5c09f897b951e301db841c6fe54a4cad553c66c819cf1ed625b65",
+    "Cargo.toml": "b0c40b80765986e0a8e5bcc678e88bd06ad9d74a7096a3576803d8eee743790e",
+    "rust-toolchain.toml": "8acc19cc0cfc3ea88541de758d7f1a877c282d656174373c35d96dbd0dacd77c"
+  },
+  "launcherTests": {
+    "passed": 10,
+    "failed": 0,
+    "ignored": 0
+  },
+  "assetPolicy": "308 files passed",
+  "cliHelp": "play --help passed",
+  "compiledDefaults": {
+    "VICTORY_KEEP_SHOWN": "1",
+    "VICTORY_GONE_NEUTRAL": "1",
+    "VICTORY_TEXTURE_RECHECK_CLAIMS": "0",
+    "VICTORY_MNK": "1",
+    "VICTORY_MNK_HUD": "1"
+  },
+  "runtimeFilesChangedFromBaseline": [
+    "apps/victory/src/play.rs"
+  ],
+  "dependenciesChanged": false,
+  "gameplayVerified": false,
+  "antivirusCleared": false,
+  "trainerIncluded": false,
+  "trainerStatus": "Not cleared for integration; verified gameplay contracts and assets missing",
+  "libraryFileId": "libfile_270b4b2927d481918961f3b6259f2e8f",
+  "rollback": [
+    "victory-reviewed-streaming.exe",
+    "victory-reviewed-hud.exe"
+  ]
+}

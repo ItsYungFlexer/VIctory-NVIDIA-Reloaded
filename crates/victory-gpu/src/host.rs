@@ -10469,6 +10469,11 @@ impl Meter {
                     crate::descriptor::host::STALE[3].load(Ordering::Relaxed),
                     crate::descriptor::host::STALE[4].load(Ordering::Relaxed)
                 );
+                let recovery = crate::descriptor::host::STREAM_RECOVERY.each_ref().map(|n| n.load(Ordering::Relaxed));
+                tracing::info!(
+                    "texture streaming recovery since start: {} neutral streamed-out slots, {} priority recoveries; rechecks {} claimed, {} owned elsewhere, {} obsolete snapshots",
+                    recovery[0], recovery[1], recovery[2], recovery[3], recovery[4]
+                );
                 // What the queue's room test (`crate::resource::room`) weighs.
                 if let Some([budget, used, blocks, buffers, targets, line, by_gate, to_come, block_room]) =
                     crate::resource::room_terms(host().and_then(|h| h.video_memory()))

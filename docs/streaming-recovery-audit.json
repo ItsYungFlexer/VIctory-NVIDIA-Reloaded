@@ -1,0 +1,70 @@
+{
+  "timeUtc": "2026-11-29T07:16:22.940Z",
+  "baseline": "a26462ceca64456ab81f0619d5b2472073572322",
+  "sourcePins": {
+    "recovery": "409d3a7c241096b4c73ee2e71f992d768cc03406",
+    "recheck": "d7df0d99389ec852529047401b4d338a8f5d66ee"
+  },
+  "sourceScopeReviewed": [
+    "Full descriptor changes from PR1551 only (not its pool/resource/census changes)",
+    "Full two-file diff of PR1506",
+    "Local HashMap texture queue, due ordering, queue result batching/drop, remap notifications, unmake/neutral descriptor lifecycle, in-flight texture publication, launcher/menu retention defaults"
+  ],
+  "acceptedScope": [
+    "Adapt PR1551 neutral fallback and prompt remap recovery to local Waiting/HashMap queue; track priority separately from missing-memory retry counts.",
+    "Adapt PR1506 per-slot speculative claims; revalidate generation, due time and fingerprint under queue lock. Release claims only after results are returned, including early exit/drop. Synchronous bake path unchanged.",
+    "Add bounded cumulative recovery/claim counters to the existing 5-second log for live evaluation.",
+    "Default and menu fallback retention become NORMAL; experimental CHECKED remains opt-in.",
+    "Exclude all vehicle-window changes by branching from HUD baseline; preserve rollback executables and branch."
+  ],
+  "runtimeFiles": [
+    "apps/victory/src/play.rs",
+    "crates/victory-gpu/src/descriptor/host.rs",
+    "crates/victory-gpu/src/draw.rs",
+    "crates/victory-gpu/src/host.rs",
+    "crates/victory-gpu/src/host/menu.rs"
+  ],
+  "securityFindings": [
+    "No new dependencies, build scripts, network destinations/downloads, process launches, credential access, startup registration, security changes, external file access or unsafe code.",
+    "Uses existing descriptor/neutral creation, resource retirement and upload-fence mechanisms. No global fence or lock bypass.",
+    "Lock order: per-slot made -> gone marker; remap releases placed lock before gone -> texture queue. Claim set lock released before queue lock; result flush releases queue before dropping claims.",
+    "New counters atomic, cumulative, logged at existing cadence; no per-texture files or unbounded diagnostic data.",
+    "Claim set is bounded by current active slots and RAII release. Gone set clears on title rewrites, observed return, or remap recovery; bounded by heap slots.",
+    "No contributor instructions/scripts/executables executed; source descriptions treated as untrusted evidence."
+  ],
+  "evidence": [
+    "Normal-retention run still had corruption. Subsequent candidate restart reverted to checked.",
+    "Latest snapshot had 60 made slots unmapped then nulled, thousands queued uploads, and 200 capped changed-after-upload warnings.",
+    "No matching duplicate reupload reports within 5ms among capped warnings. Coalescing is a correctness optimization; measured benefit and flicker causation are NOT established."
+  ],
+  "limits": [
+    "Neutral fallback reduces black null sampling but is not the original texture; brief placeholder/pop-in can remain.",
+    "Cannot guarantee zero jitter/flicker or unchanged performance/stability; gameplay comparison required.",
+    "Does not fix unsupported pipelines/shaders, GPU write aliasing or all memory-pressure cases.",
+    "No resource sweeping/eviction, texture pool/mip reduction, full-heap remapping, WC_BAR or broad upstream upgrades accepted."
+  ],
+  "status": "Approved before application; targeted regression tests and final diff audit required.",
+  "rollback": "Original HUD EXE unchanged. New VICTORY_GONE_NEUTRAL=0 and VICTORY_TEXTURE_RECHECK_CLAIMS=0 disable the two queue changes; normal retention kept for both arms.",
+  "finalReview": {
+    "status": "Passed: actual full diff inspected; matches accepted scope",
+    "runtimeSourceSha256": {
+      "apps/victory/src/play.rs": "9c161cdeb640843c986214e38cb86defb1928aeafd0a2f407dfc2310a91bc41b",
+      "crates/victory-gpu/src/descriptor/host.rs": "208194ff72dacb1e34c361620626c574fc62d2dc35c74966c717058b759846a1",
+      "crates/victory-gpu/src/draw.rs": "bd15933f045f20a65f22f34ad069c0ce4928a8ce40dd0701064df126805d0835",
+      "crates/victory-gpu/src/host.rs": "7a9b8ecc74c4985f2f3d04b7daf0ea29e183553f8f78d4b05d2a1f9ffe841e1e",
+      "crates/victory-gpu/src/host/menu.rs": "ec262228b9ecab6852e50f8f478648cc3e2ccfeb5d7da72d068528f5c5dcb608"
+    },
+    "localAdaptations": [
+      "Map-based queue rather than upstream packed vector.",
+      "Repeated remap notifications preserve recovery priority until a real descriptor rewrite.",
+      "Gone markers are consumed by remap recovery, bounded by heap size; no extra cleanup mutex on every descriptor write/texture lookup. A stale marker can only reprioritize work, not bypass descriptor/upload validation.",
+      "Actual implementation excludes the planned per-write marker cleanup to avoid hot-path locks."
+    ],
+    "tests": {
+      "passed": 130,
+      "failed": 0,
+      "ignored": 2
+    },
+    "antivirus": "Source audit and tests are not antivirus clearance; no blanket baseline safety claim."
+  }
+}

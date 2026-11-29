@@ -1,0 +1,224 @@
+{
+  "repository": "oakboat/gta6master",
+  "commit": "5edd539c9c7557760b3a6fe81c878beaeb6f4bb2",
+  "tree": "aaa077dd8ac0b1afbd4c7b62dfb914fff6182495",
+  "stagedSourceBlobChecks": [
+    {
+      "path": ".github/workflows/build.yml",
+      "bytes": 2509,
+      "blobMatches": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 17,
+      "blobMatches": true
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 5517,
+      "blobMatches": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1080,
+      "blobMatches": true
+    },
+    {
+      "path": "LICENSE-Lua-5.4.txt",
+      "bytes": 1076,
+      "blobMatches": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 11471,
+      "blobMatches": true
+    },
+    {
+      "path": "README.zh-CN.md",
+      "bytes": 11456,
+      "blobMatches": true
+    },
+    {
+      "path": "analysis/native-analysis-scarlett-1.0.2.1.md",
+      "bytes": 13863,
+      "blobMatches": true
+    },
+    {
+      "path": "analysis/native-handlers-scarlett-1.0.2.1.tsv",
+      "bytes": 983377,
+      "blobMatches": true
+    },
+    {
+      "path": "examples/native_invoke.lua",
+      "bytes": 1166,
+      "blobMatches": true
+    },
+    {
+      "path": "examples/position_probe.lua",
+      "bytes": 1869,
+      "blobMatches": true
+    },
+    {
+      "path": "examples/quick_actions.lua",
+      "bytes": 2298,
+      "blobMatches": true
+    },
+    {
+      "path": "src/app.cpp",
+      "bytes": 20042,
+      "blobMatches": true
+    },
+    {
+      "path": "src/game_features.cpp",
+      "bytes": 18803,
+      "blobMatches": true
+    },
+    {
+      "path": "src/game_features.hpp",
+      "bytes": 689,
+      "blobMatches": true
+    },
+    {
+      "path": "src/i18n.cpp",
+      "bytes": 2337,
+      "blobMatches": true
+    },
+    {
+      "path": "src/i18n.hpp",
+      "bytes": 596,
+      "blobMatches": true
+    },
+    {
+      "path": "src/ipc.hpp",
+      "bytes": 1093,
+      "blobMatches": true
+    },
+    {
+      "path": "src/loader.cpp",
+      "bytes": 10510,
+      "blobMatches": true
+    },
+    {
+      "path": "src/loader_gui.cpp",
+      "bytes": 19219,
+      "blobMatches": true
+    },
+    {
+      "path": "src/logger.cpp",
+      "bytes": 3771,
+      "blobMatches": true
+    },
+    {
+      "path": "src/logger.hpp",
+      "bytes": 319,
+      "blobMatches": true
+    },
+    {
+      "path": "src/lua_scripts.cpp",
+      "bytes": 53944,
+      "blobMatches": true
+    },
+    {
+      "path": "src/lua_scripts.hpp",
+      "bytes": 265,
+      "blobMatches": true
+    },
+    {
+      "path": "src/native_invoker.cpp",
+      "bytes": 18100,
+      "blobMatches": true
+    },
+    {
+      "path": "src/native_invoker.hpp",
+      "bytes": 3616,
+      "blobMatches": true
+    },
+    {
+      "path": "src/process_memory.cpp",
+      "bytes": 10300,
+      "blobMatches": true
+    },
+    {
+      "path": "src/process_memory.hpp",
+      "bytes": 892,
+      "blobMatches": true
+    },
+    {
+      "path": "src/translations.inc",
+      "bytes": 8600,
+      "blobMatches": true
+    },
+    {
+      "path": "src/victory_windows.hpp",
+      "bytes": 2059,
+      "blobMatches": true
+    },
+    {
+      "path": "tests/gui_smoke.ps1",
+      "bytes": 9359,
+      "blobMatches": true
+    },
+    {
+      "path": "tests/host.cpp",
+      "bytes": 1261,
+      "blobMatches": true
+    },
+    {
+      "path": "tests/memory.lua",
+      "bytes": 1954,
+      "blobMatches": true
+    },
+    {
+      "path": "tests/smoke.ps1",
+      "bytes": 6259,
+      "blobMatches": true
+    },
+    {
+      "path": "\u4f7f\u7528\u8bf4\u660e.txt",
+      "bytes": 2943,
+      "blobMatches": true
+    }
+  ],
+  "gameSha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+  "documentedGameSha256Matches": true,
+  "machine": "0x8664",
+  "peTimestamp": "0x6af783d4",
+  "imageSize": "0xb06d000",
+  "signatureChecks": {
+    "tlsHolderTail": {
+      "count": 1,
+      "rvas": [
+        "0x4f61f09"
+      ]
+    },
+    "threadHashCount": {
+      "count": 1,
+      "rvas": [
+        "0x4f61f4f"
+      ]
+    },
+    "scriptUpdate": {
+      "count": 1,
+      "rvas": [
+        "0x4f677a0"
+      ]
+    }
+  },
+  "nativeData": {
+    "rows": 6818,
+    "uniqueHashes": 6818,
+    "confidenceLabels": {
+      "unnamed": 6416,
+      "guess": 122,
+      "not_in_native_db": 173,
+      "confirmed": 20,
+      "likely": 87
+    },
+    "mappingFailures": []
+  },
+  "limitations": [
+    "Static presence/literals do not validate native calling conventions, argument semantics or gameplay effects.",
+    "No game execution, injection, native call or dependency build performed.",
+    "No external source, script, model catalog or dependency accepted into the project."
+  ]
+}

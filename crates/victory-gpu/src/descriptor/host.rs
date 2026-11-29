@@ -164,6 +164,8 @@ pub(crate) struct HostHeap {
     /// they were made from and when that was
     /// ([`HostHeap::texture_slot_gone`]).
     away: Mutex<std::collections::HashMap<u32, (u64, u64)>>,
+    /// Streamed-out slots waiting for their memory to return.
+    gone_slots: Mutex<std::collections::HashSet<u32>>,
     /// The host resource each slot views, held while the slot does: shaders
     /// index heaps directly, so a slot the title has not rewritten since it
     /// released the resource may still be read, and a freed host resource
@@ -210,6 +212,8 @@ pub(crate) struct HostHeap {
     /// table; one a shader picks by a computed index is brought up to date
     /// from here ([`HostHeap::texture_slots_due`]).
     textures: Mutex<TextureQueue>,
+    /// Speculative rechecks owned by another recording pass.
+    checking: Mutex<std::collections::HashSet<u32>>,
     /// What `textures` holds, read without its lock ([`QueueMarks`]).
     marks: std::sync::Arc<QueueMarks>,
     /// Per title slot, the frame (plus one; 0: never) in which a draw last
@@ -920,6 +924,22 @@ static SPANNED: [std::sync::atomic::AtomicU64; 2] = [
 pub(crate) static STALE: [std::sync::atomic::AtomicU64; 5] =
     [const { std::sync::atomic::AtomicU64::new(0) }; 5];
 
+/// Cumulative: neutral streamed-out slots, priority recoveries, accepted
+/// rechecks, rechecks owned elsewhere, obsolete recheck snapshots.
+pub(crate) static STREAM_RECOVERY: [std::sync::atomic::AtomicU64; 5] =
+    [const { std::sync::atomic::AtomicU64::new(0) }; 5];
+
+/// Adapted from PR1551 at 409d3a7c; its pool and sweep changes are excluded.
+fn gone_neutral_on() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VICTORY_GONE_NEUTRAL").is_none_or(|v| v != "0"))
+}
+
+pub(crate) fn texture_recheck_claims() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VICTORY_TEXTURE_RECHECK_CLAIMS").is_none_or(|v| v != "0"))
+}
+
 /// When a view the title writes makes older views of other memory stale
 /// ([`Rule`]): where it starts in the block of their smallest levels, by
 /// default; `VICTORY_STALE_TEXTURES=0`: never, as before;
@@ -1076,6 +1096,8 @@ struct Waiting {
     /// Bytes of its memory that were mapped when it was last uploaded
     /// without all of it there; 0: not uploaded yet.
     mapped: u64,
+    /// Previously streamed out and now returned: serve ahead of fresh slots.
+    urgent: bool,
     /// For a slot uploaded whole and looked at again
     /// ([`TextureQueue::recheck`]): where its memory is (address, bytes),
     /// the fingerprint it had at the upload, how many looks found it
@@ -1240,7 +1262,7 @@ impl TextureQueue {
         }
         self.writes += 1;
         let write = self.writes;
-        self.put(index, Waiting { due, written: frame, write, looks: 0, mapped: 0, checked: (0, 0, 0, 0, 0) });
+        self.put(index, Waiting { due, written: frame, write, looks: 0, mapped: 0, urgent: false, checked: (0, 0, 0, 0, 0) });
     }
 
     fn remove(&mut self, index: u32) {
@@ -1287,7 +1309,7 @@ impl TextureQueue {
                 if !again {
                     c[4] = c[4].max(frame.saturating_sub(w.written));
                 }
-                if w.looks > 0 || w.mapped > 0 {
+                if w.looks > 0 || w.mapped > 0 || w.urgent {
                     // (Only these can wait for a look again: `recheck`
                     // leaves a look, `partly` some bytes mapped.)
                     due.again.push((w.written, index, w.write, Some(w.checked).filter(|c| c.2 != 0)));
@@ -1304,6 +1326,19 @@ impl TextureQueue {
 /// memory is (address, bytes), its fingerprint, the looks that found it
 /// unchanged, the frame of the upload.
 pub(crate) type Checked = (u64, u64, u64, u8, u64);
+
+/// Adapted from PR1506 at d7df0d99. Ownership lasts until the pass has
+/// returned its queue results, including abandoned/early-return passes.
+pub(crate) struct TextureRecheck<'a> {
+    checking: &'a Mutex<std::collections::HashSet<u32>>,
+    index: u32,
+}
+
+impl Drop for TextureRecheck<'_> {
+    fn drop(&mut self) {
+        self.checking.lock().unwrap_or_else(|e| e.into_inner()).remove(&self.index);
+    }
+}
 
 /// What the pass over textures picked by index found of a slot it took, as
 /// told to the queue ([`HostHeap::texture_slots_told`]).
@@ -1448,7 +1483,18 @@ impl TextureQueue {
         self.writes += 1;
         let write = self.writes;
         let due = self.slots.get(&index).map_or(due, |w| w.due.min(due));
-        self.put(index, Waiting { due, written: frame, write, looks: 0, mapped: 0, checked: (0, 0, 0, 0, 0) });
+        // Repeated page notifications must not demote a recovery before
+        // it has been served. A descriptor rewrite (`written`) resets it.
+        let urgent = self.slots.get(&index).is_some_and(|w| w.urgent);
+        self.put(index, Waiting { due, written: frame, write, looks: 0, mapped: 0, urgent, checked: (0, 0, 0, 0, 0) });
+    }
+
+    /// A returned streamed-out texture should not wait behind new uploads.
+    fn changed_soon(&mut self, index: u32, frame: u64, due: u64) {
+        self.changed(index, frame, due);
+        if let Some(waiting) = self.slots.get_mut(&index) {
+            waiting.urgent = true;
+        }
     }
 
     /// Bytes of slot `index`'s memory that were mapped at its last upload
@@ -2107,6 +2153,7 @@ impl HostHeap {
             copied: Mutex::new(Vec::new()),
             waiting: Mutex::default(),
             away: Mutex::default(),
+            gone_slots: Mutex::default(),
             kept: (0..count + extra).map(|_| Mutex::new(None)).collect(),
             next: Mutex::new((0, vec![false; extra as usize])),
             free: std::sync::atomic::AtomicU32::new(extra),
@@ -2115,6 +2162,7 @@ impl HostHeap {
             buffers: Slots::new(count as usize),
             changed: Slots::new(count as usize),
             textures: Mutex::new(TextureQueue::with_marks(marks.clone())),
+            checking: Mutex::default(),
             marks,
             tabled: (0..if sampler { 0 } else { count })
                 .map(|_| std::sync::atomic::AtomicU32::new(0))
@@ -2398,6 +2446,29 @@ impl HostHeap {
         self.marks.get(index)
     }
 
+    /// Revalidate an old snapshot after taking exclusive speculative ownership.
+    pub(crate) fn claim_texture_recheck(
+        &self, index: u32, write: u64, frame: u64, expected: Checked,
+    ) -> Option<TextureRecheck<'_>> {
+        use std::sync::atomic::Ordering::Relaxed;
+        if !self.checking.lock().unwrap_or_else(|e| e.into_inner()).insert(index) {
+            STREAM_RECOVERY[3].fetch_add(1, Relaxed);
+            return None;
+        }
+        let claim = TextureRecheck { checking: &self.checking, index };
+        let textures = self.queue(super::queue_site::DUE);
+        let current = textures.slots.get(&index).is_some_and(|w|
+            w.write == write && w.due <= frame && textures.checked(index) == Some(expected));
+        drop(textures);
+        if current {
+            STREAM_RECOVERY[2].fetch_add(1, Relaxed);
+            Some(claim)
+        } else {
+            STREAM_RECOVERY[4].fetch_add(1, Relaxed);
+            None
+        }
+    }
+
     /// What the pass found of slots it took, each with the write it was
     /// handed and the frame it was found in, told under one take of the
     /// lock, as [`HostHeap::texture_slot_done`], `_recheck`, `_later` and
@@ -2532,9 +2603,15 @@ impl HostHeap {
         slots.sort_unstable();
         slots.dedup();
         slots.retain(|&slot| !self.tabled_lately(slot, frame));
+        let mut gone = self.gone_slots.lock().unwrap_or_else(|e| e.into_inner());
         let mut textures = self.queue(super::queue_site::MADE_DUE);
         for &slot in &slots {
-            textures.changed(slot, frame, frame + 1);
+            if gone.remove(&slot) {
+                textures.changed_soon(slot, frame, frame + 1);
+                STREAM_RECOVERY[1].fetch_add(1, Relaxed);
+            } else {
+                textures.changed(slot, frame, frame + 1);
+            }
         }
         STALE[3].fetch_add(slots.len() as u64, Relaxed);
         slots.len()
@@ -2821,7 +2898,13 @@ impl HostHeap {
                 }
             }
         }
-        self.unmake(index);
+        if gone_neutral_on() {
+            self.unmake_neutral(index);
+            self.gone_slots.lock().unwrap_or_else(|e| e.into_inner()).insert(index);
+            STREAM_RECOVERY[0].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        } else {
+            self.unmake(index);
+        }
         STALE[4].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         true
     }
@@ -3237,6 +3320,23 @@ impl HostHeap {
         self.clear_twin(index);
         self.write_stride(index, 0);
         self.keep(index, None);
+    }
+
+    /// Use the existing initialized neutral texture while streamed out. A
+    /// real replacement is still published through the existing upload fence.
+    fn unmake_neutral(&self, index: u32) {
+        self.quick_is(index, 0);
+        let Some(key) = self.made.get(index) else { return };
+        self.made.set(index, 0);
+        if key == 0 { return; }
+        let kept = match view_at(key as u32, (key >> 32) as u32) {
+            Some(view) => neutral_for(&view, self.at(index)),
+            None => { null_view(self.at(index)); None }
+        };
+        self.put(index);
+        self.clear_twin(index);
+        self.write_stride(index, 0);
+        self.keep(index, kept);
     }
 
     /// The slots [`HostHeap::note_buffer`] found stale for slot `index`, with
@@ -6587,6 +6687,68 @@ mod tests {
         spans.forget(4);
         spans.forget(7);
         assert!(spans.by_start.is_empty() && spans.by_slot.is_empty());
+    }
+
+    #[test]
+    fn returned_texture_goes_first_without_being_counted_as_missing() {
+        let mut q = TextureQueue::default();
+        for i in 0..8 { q.written(10 + i, u64::from(i) + 1, 0, false); }
+        q.changed_soon(3, 9, 9);
+        q.changed(4, 9, 9);
+        assert_eq!(q.due(9, 1)[0].0, 3);
+        assert_eq!(q.census(9)[2], 0, "priority is not missing-memory retry state");
+        // Duplicate remap notices keep recovery priority.
+        q.changed(3, 10, 10);
+        q.written(20, 11, 0, false);
+        assert_eq!(q.due(11, 1)[0].0, 3);
+        // A new descriptor resets priority; ordinary ordering applies.
+        q.written(3, 12, 12, false);
+        q.written(21, 13, 0, false);
+        assert_eq!(q.due(13, 1)[0].0, 21);
+    }
+
+    #[test]
+    fn speculative_recheck_claims_reject_competitors_and_obsolete_work() {
+        let heap = HostHeap::new(false, 8).expect("D3D12 adapter for streaming regression");
+        let (at, len, print) = (0x7fed_1200_0000, 0x1_0000, 9);
+        heap.queue(super::super::queue_site::WRITE).written(1, 1, 2, false);
+        let (_, write) = heap.texture_slots_due(2, 8).0[0];
+        heap.texture_slot_recheck(1, write, 2, (at, len), print, 0, 1);
+        let expected = (at, len, print, 0, 1);
+        let claim = heap.claim_texture_recheck(1, write, 2, expected).unwrap();
+        std::thread::scope(|s| {
+            s.spawn(|| assert!(heap.claim_texture_recheck(1, write, 2, expected).is_none())).join().unwrap();
+        });
+        drop(claim);
+        let claim = heap.claim_texture_recheck(1, write, 2, expected).unwrap();
+        // Publish a batch result while still owning the claim.
+        heap.texture_slots_told(&mut vec![(1, write, 2, Told::Recheck(3, (at, len), print + 1, 0, 2))]);
+        drop(claim);
+        assert!(heap.claim_texture_recheck(1, write, 3, expected).is_none());
+        let next = (at, len, print + 1, 0, 2);
+        assert!(heap.claim_texture_recheck(1, write, 2, next).is_none());
+        assert!(heap.claim_texture_recheck(1, write, 3, next).is_some());
+        heap.queue(super::super::queue_site::MADE_DUE).changed(1, 3, 4);
+        assert!(heap.claim_texture_recheck(1, write, 4, next).is_none());
+        assert!(heap.checking.lock().unwrap().is_empty(), "all rejected/abandoned claims released");
+    }
+
+    #[test]
+    fn remapped_streamed_out_slot_recovers_ahead_of_new_uploads() {
+        let heap = HostHeap::new(false, 32).expect("D3D12 adapter for streaming regression");
+        let at = 0x7fed_3200_0000u64;
+        let mut desc = [0u32; 16];
+        (desc[10], desc[11]) = (at as u32, (at >> 32) as u32);
+        let view = View::Placed(false, [3, 0, 0, 0, 64, 0, 64, 0x1_0001, 98, 1, 0, 0x105, 0, 0], desc);
+        assert!(heap.note_buffer(1, Some(&view), false).is_empty());
+        let (_, write) = heap.texture_slots_due(u64::MAX, 32).0[0];
+        heap.texture_slot_done(1, write, None);
+        heap.gone_slots.lock().unwrap().insert(1);
+        remapped(at as usize, 0x1000);
+        assert_eq!(heap.texture_slots_remapped(50), 1);
+        assert!(heap.gone_slots.lock().unwrap().is_empty());
+        for i in 10..20 { heap.queue(super::super::queue_site::WRITE).written(i, 51, 51, false); }
+        assert_eq!(heap.texture_slots_due(51, 1).0[0].0, 1);
     }
 
     /// Memory the runtime maps under a slot's texture makes the slot due

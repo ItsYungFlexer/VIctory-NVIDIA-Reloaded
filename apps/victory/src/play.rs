@@ -79,7 +79,10 @@ const SETTINGS: &[(&str, &str)] = &[
     ("VICTORY_LEVELS_ON_DEMAND", "0"),
     ("VICTORY_PRELUDE_UPLOADS", "1"),
     ("VICTORY_SHOW_NEW_LATER", "1"),
-    ("VICTORY_KEEP_SHOWN", "checked"),
+    ("VICTORY_KEEP_SHOWN", "1"),
+    ("VICTORY_GONE_NEUTRAL", "1"),
+    ("VICTORY_TEXTURE_RECHECK_CLAIMS", "0"),
+    ("VICTORY_MNK", "1"),
     ("VICTORY_MNK_HUD", "1"),
     ("VICTORY_POOL_SMALL", "0"),
     ("VICTORY_TABLED_REREAD", "1"),
@@ -847,6 +850,18 @@ pub(crate) fn hold_window() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn preferred_streaming_and_input_parameters_are_launch_defaults() {
+        let (s, _) = settings(&options(), &[], None);
+        for (key, value) in [
+            ("VICTORY_KEEP_SHOWN", "1"), ("VICTORY_GONE_NEUTRAL", "1"),
+            ("VICTORY_TEXTURE_RECHECK_CLAIMS", "0"), ("VICTORY_MNK", "1"),
+            ("VICTORY_MNK_HUD", "1"),
+        ] {
+            assert_eq!(s.get(key).map(String::as_str), Some(value), "{key}");
+        }
+    }
 
     #[test]
     fn mnk_profile_is_opt_in_and_never_overwrites_user_bindings() {
